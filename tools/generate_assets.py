@@ -1,605 +1,623 @@
 #!/usr/bin/env python3
-"""generate_assets.py – PixelExpedition WatchFace asset generator."""
+"""generate_assets.py - PixelExpedition WatchFace asset generator."""
 
-import os, math
+import json
+import math
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = r"E:\VS Code app\PixelExpeditionWatchFace\app\src\main\res\drawable"
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+BASE = Path(r"E:\VS Code app\PixelExpeditionWatchFace")
+OUT_DIR = BASE / "app" / "src" / "main" / "res" / "drawable"
+GEOJSON_PATH = BASE / "tools" / "ne_110m_land.geojson"
+
 SS = 4
 
 
-def _font(paths, sz):
-    for p in paths:
-        if os.path.isfile(p):
-            try:
-                return ImageFont.truetype(p, sz)
-            except Exception:
-                pass
+def ensure_output_dir():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ---------------------------------------------------------------------------
+# Font loader
+# ---------------------------------------------------------------------------
+_FONT_CANDIDATES = [
+    r"C:\Windows\Fonts\arialbd.ttf",
+    r"C:\Windows\Fonts\segoeuib.ttf",
+    r"C:\Windows\Fonts\consolab.ttf",
+]
+
+
+def load_bold_font(size):
+    for fp in _FONT_CANDIDATES:
+        try:
+            return ImageFont.truetype(fp, size)
+        except (OSError, IOError):
+            continue
     return ImageFont.load_default()
 
 
-EN_B = ["C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/consolab.ttf",
-        "C:/Windows/Fonts/segoeuib.ttf"]
-TC_B = ["C:/Windows/Fonts/msjhbd.ttc", "C:/Windows/Fonts/msjh.ttc"]
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+def hex_to_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def _new(w, h):
-    return Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+def save_png(img, name):
+    path = OUT_DIR / name
+    img.save(str(path), "PNG")
+    sz = path.stat().st_size
+    print(f"{name}  {img.size[0]}x{img.size[1]}  {sz} bytes")
 
 
-def _down(img, w, h):
-    return img.resize((w, h), Image.LANCZOS)
+# ===================================================================
+# 1. world_map.png  (244x82 RGBA)
+# ===================================================================
+def generate_world_map():
+    W, H = 244, 82
+    W_SS, H_SS = W * SS, H * SS  # 976, 328
 
+    with open(str(GEOJSON_PATH), "r", encoding="utf-8") as f:
+        geo = json.load(f)
 
-def _pt_in_poly(px, py, poly):
-    n = len(poly)
-    inside = False
-    j = n - 1
-    for i in range(n):
-        xi, yi = poly[i]
-        xj, yj = poly[j]
-        if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / (yj - yi) + xi):
-            inside = not inside
-        j = i
-    return inside
+    LON_MIN, LON_MAX = -175.0, 180.0
+    LAT_TOP, LAT_BOT = 82.0, -56.0
 
+    def lon_to_x(lon):
+        return (lon - LON_MIN) / (LON_MAX - LON_MIN) * W_SS
 
-def _deg2xy(cx, cy, r, deg):
-    a = math.radians(deg - 90)
-    return cx + r * math.cos(a), cy + r * math.sin(a)
+    def lat_to_y(lat):
+        return (LAT_TOP - lat) / (LAT_TOP - LAT_BOT) * H_SS
 
+    mask = Image.new("L", (W_SS, H_SS), 0)
+    md = ImageDraw.Draw(mask)
 
-# ── dial_bezel ────────────────────────────────────────────────────────
+    for feature in geo.get("features", []):
+        geom = feature.get("geometry", {})
+        gtype = geom.get("type", "")
+        coords = geom.get("coordinates", [])
 
-def gen_dial():
-    W, H = 450, 450
-    img = _new(W, H)
-    d = ImageDraw.Draw(img)
-    cx, cy = 225.0, 225.0
+        polygons = []
+        if gtype == "Polygon":
+            polygons.append(coords)
+        elif gtype == "MultiPolygon":
+            polygons.extend(coords)
 
-    # outer ring
-    r_out = (219 + 0.8) * SS
-    r_in = (219 - 0.8) * SS
-    d.ellipse([cx * SS - r_out, cy * SS - r_out, cx * SS + r_out, cy * SS + r_out],
-              outline="#9E7B42", width=max(1, int(round(1.6 * SS))))
-
-    # 60 tick marks
-    for i in range(60):
-        deg = i * 6.0
-        if i % 5 == 0:
-            length, lw, col = 9.0, 1.8, "#B38B4D"
-        else:
-            length, lw, col = 4.5, 1.0, "#6E5631"
-        r1 = 219.0 - 1.0
-        r2 = r1 - length
-        x1, y1 = _deg2xy(cx, cy, r1, deg)
-        x2, y2 = _deg2xy(cx, cy, r2, deg)
-        d.line([x1 * SS, y1 * SS, x2 * SS, y2 * SS], fill=col,
-               width=max(1, int(round(lw * SS))))
-
-    # dense ticks 162°–198° every 2°
-    deg = 162.0
-    while deg <= 198.0:
-        r1 = 219.0 - 1.0
-        length = 7.0 if abs(deg - 180) < 3 else 5.0
-        r2 = r1 - length
-        x1, y1 = _deg2xy(cx, cy, r1, deg)
-        x2, y2 = _deg2xy(cx, cy, r2, deg)
-        d.line([x1 * SS, y1 * SS, x2 * SS, y2 * SS], fill="#9E7B42",
-               width=max(1, int(round(0.8 * SS))))
-        deg += 2.0
-
-    # numbers at r ≈ 199
-    f11 = _font(EN_B, 11 * SS)
-    for txt, ang in [("60", 0), ("50", 300), ("40", 240), ("20", 120)]:
-        nx, ny = _deg2xy(cx, cy, 199.0, ang)
-        bb = d.textbbox((0, 0), txt, font=f11)
-        tw, th = bb[2] - bb[0], bb[3] - bb[1]
-        d.text((nx * SS - tw / 2 - bb[0], ny * SS - th / 2 - bb[1]),
-               txt, fill="#9A8663", font=f11)
-
-    # PIXEL text at bottom centre y ≈ 422
-    f10 = _font(EN_B, 10 * SS)
-    gap = int(2 * SS)
-    chars = list("PIXEL")
-    widths = []
-    for c in chars:
-        bb = d.textbbox((0, 0), c, font=f10)
-        widths.append(bb[2] - bb[0])
-    total_w = sum(widths) + gap * (len(chars) - 1)
-    sx = cx * SS - total_w / 2
-    ty = 422 * SS
-    # black mask behind text
-    d.rectangle([sx - 6 * SS, ty - 3 * SS, sx + total_w + 6 * SS, ty + 14 * SS],
-                fill=(0, 0, 0, 255))
-    px = sx
-    for c, cw in zip(chars, widths):
-        bb = d.textbbox((0, 0), c, font=f10)
-        d.text((px - bb[0], ty - bb[1]), c, fill="#A8A29E", font=f10)
-        px += cw + gap
-
-    # two vertical separator lines y=316..364
-    for sx in [166.0, 284.0]:
-        d.line([sx * SS, 316 * SS, sx * SS, 364 * SS], fill="#1E242C",
-               width=max(1, int(round(1 * SS))))
-
-    return _down(img, W, H)
-
-
-# ── world_map ─────────────────────────────────────────────────────────
-
-def gen_world_map():
-    W, H = 220, 74
-    img = _new(W, H)
-    d = ImageDraw.Draw(img)
-
-    polys = [
-        # Greenland
-        [(-55,82),(-20,82),(-18,76),(-22,70),(-42,60),(-50,62),(-55,70),(-58,78)],
-        # North America (mainland + Alaska)
-        [(-168,72),(-140,72),(-120,73),(-95,74),(-80,72),(-62,62),(-52,48),
-         (-68,44),(-80,30),(-82,25),(-98,18),(-105,22),(-118,34),(-125,50),
-         (-148,62),(-165,62)],
-        # South America
-        [(-82,12),(-60,12),(-35,-2),(-35,-20),(-40,-30),(-52,-35),(-65,-55),
-         (-75,-48),(-72,-18),(-78,0)],
-        # Europe
-        [(-10,72),(40,72),(45,62),(40,48),(30,38),(25,35),(5,36),(-10,42),
-         (-10,55)],
-        # Africa (incl. Arabian Peninsula)
-        [(-18,37),(10,37),(32,32),(44,30),(52,25),(42,12),(30,-2),(35,-20),
-         (28,-35),(18,-35),(12,-20),(8,0),(-18,15)],
-        # Asia (Russia, India, SE Asia)
-        [(40,72),(180,72),(170,62),(145,50),(142,35),(120,22),(105,15),
-         (95,8),(80,8),(75,22),(68,28),(55,28),(45,40),(40,48),(45,62)],
-        # Japan
-        [(130,45),(145,45),(146,33),(140,30),(130,33)],
-        # Australia
-        [(114,-12),(153,-12),(154,-28),(148,-39),(138,-36),(128,-32),
-         (115,-34),(114,-22)],
-        # New Zealand
-        [(166,-35),(178,-35),(178,-48),(168,-47)],
-        # Madagascar
-        [(44,-12),(50,-16),(50,-26),(44,-24)],
-        # Indonesia (Sumatra / Java / Borneo simplified)
-        [(95,7),(120,7),(130,0),(120,-8),(105,-6),(95,0)],
-    ]
-
-    for gx in range(4, 217, 3):
-        for gy in range(4, 71, 3):
-            lon = (gx - 110) / 220.0 * 360.0
-            lat = 90.0 - (gy / 74.0) * 180.0
-            hit = False
-            for poly in polys:
-                if _pt_in_poly(lon, lat, poly):
-                    hit = True
+        for poly in polygons:
+            # Check if entire polygon is below lat -56 (Antarctica)
+            all_below = True
+            for ring in poly:
+                for pt in ring:
+                    if pt[1] >= LAT_BOT:
+                        all_below = False
+                        break
+                if not all_below:
                     break
-            if hit:
-                t = gy / 74.0
-                r_c = int(0xD6 + (0xE8 - 0xD6) * (1 - t))
-                g_c = int(0x94 + (0xAD - 0x94) * (1 - t))
-                b_c = int(0x3A + (0x52 - 0x3A) * (1 - t))
-                col = (r_c, g_c, b_c, 255)
-                rr = 1.1 * SS
-                d.ellipse([gx * SS - rr, gy * SS - rr, gx * SS + rr, gy * SS + rr],
-                          fill=col)
+            if all_below:
+                continue
 
-    return _down(img, W, H)
+            # Outer ring (index 0) - fill white
+            outer = poly[0]
+            pts_outer = [(lon_to_x(p[0]), lat_to_y(p[1])) for p in outer]
+            md.polygon(pts_outer, fill=255)
+
+            # Holes (index >= 1) - fill black
+            for hole in poly[1:]:
+                pts_hole = [(lon_to_x(p[0]), lat_to_y(p[1])) for p in hole]
+                md.polygon(pts_hole, fill=0)
+
+    canvas = Image.new("RGBA", (W_SS, H_SS), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(canvas)
+
+    step = 8
+    r_dot = 2.9
+    c_top = hex_to_rgb("#F0B654")
+    c_bot = hex_to_rgb("#C67B26")
+    center_x = W_SS / 2.0
+    bright_zone = W_SS * 0.18
+
+    for y in range(2, H_SS - 2):
+        t = y / float(H_SS)
+        r_base = int(c_top[0] + (c_bot[0] - c_top[0]) * t)
+        g_base = int(c_top[1] + (c_bot[1] - c_top[1]) * t)
+        b_base = int(c_top[2] + (c_bot[2] - c_top[2]) * t)
+
+        for x in range(0, W_SS, step):
+            if mask.getpixel((x, y)) > 128:
+                rr, gg, bb = r_base, g_base, b_base
+                if abs(x - center_x) < bright_zone:
+                    rr = min(255, rr + 12)
+                    gg = min(255, gg + 12)
+                    bb = min(255, bb + 12)
+                cd.ellipse(
+                    [x - r_dot, y - r_dot, x + r_dot, y + r_dot],
+                    fill=(rr, gg, bb, 255),
+                )
+
+    final = canvas.resize((W, H), Image.Resampling.LANCZOS)
+    save_png(final, "world_map.png")
 
 
-# ── sun_dot ───────────────────────────────────────────────────────────
+# ===================================================================
+# 2. dial_bezel.png  (450x450 RGBA)
+# ===================================================================
+def generate_dial_bezel():
+    W, H = 450, 450
+    WS, HS = W * SS, H * SS  # 1800, 1800
 
-def gen_sun_dot():
-    W, H = 18, 18
-    img = _new(W, H)
+    img = Image.new("RGBA", (WS, HS), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    cx, cy = 9.0, 9.0
-    # glow rings from r=8 down to r=4
-    for ri in range(80, 39, -1):
-        r = ri / 10.0
-        t = (r - 4.0) / 4.0          # 1 at outer, 0 at inner
-        alpha = int(20 + (150 - 20) * (1 - t))
-        d.ellipse([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS],
-                  fill=(0xF5, 0x9E, 0x0B, alpha))
-    # solid inner
-    rr = 3.8 * SS
-    d.ellipse([cx * SS - rr, cy * SS - rr, cx * SS + rr, cy * SS + rr],
-              fill=(0xFE, 0xF0, 0x8A, 255))
-    return _down(img, W, H)
 
+    cx_s, cy_s = 225.0 * SS, 225.0 * SS
 
-# ── icon_bell ─────────────────────────────────────────────────────────
+    def polar(r_px, deg):
+        rad = math.radians(deg)
+        x = cx_s + r_px * SS * math.sin(rad)
+        y = cy_s - r_px * SS * math.cos(rad)
+        return x, y
 
-def gen_icon_bell():
-    W, H = 18, 18
-    img = _new(W, H)
-    d = ImageDraw.Draw(img)
-    col = "#38BDF8"
-    cx = 9.0
-    # top ring
-    r = 1.5 * SS
-    d.ellipse([cx * SS - r, 2 * SS - r, cx * SS + r, 2 * SS + r], outline=col,
-              width=max(1, int(round(1.2 * SS))))
-    # bell body (trapezoid-ish with rounded bottom)
-    pts = [(cx - 4, 5), (cx + 4, 5), (cx + 6, 13), (cx - 6, 13)]
-    d.polygon([(x * SS, y * SS) for x, y in pts], fill=col)
-    # rounded bottom arc
-    d.arc([(cx - 6) * SS, 9 * SS, (cx + 6) * SS, 17 * SS], 0, 180, fill=col,
-          width=max(1, int(round(2.5 * SS))))
-    # bottom rim line
-    d.line([(cx - 7) * SS, 14 * SS, (cx + 7) * SS, 14 * SS], fill=col,
-           width=max(1, int(round(1.5 * SS))))
-    # clapper dot
-    rr = 1.2 * SS
-    d.ellipse([cx * SS - rr, 16 * SS - rr, cx * SS + rr, 16 * SS + rr], fill=col)
-    return _down(img, W, H)
+    # Outer ring: radius 220.5, linewidth 1.6, color #A38148
+    r_out = 220.5 * SS
+    lw_out = int(round(1.6 * SS))
+    col_outer = hex_to_rgb("#A38148") + (255,)
+    d.ellipse(
+        [cx_s - r_out, cy_s - r_out, cx_s + r_out, cy_s + r_out],
+        outline=col_outer, width=lw_out,
+    )
 
+    # Inner shadow ring: radius 218.0, linewidth 1.0, color #3D301B
+    r_in = 218.0 * SS
+    lw_in = int(round(1.0 * SS))
+    col_inner = hex_to_rgb("#3D301B") + (255,)
+    d.ellipse(
+        [cx_s - r_in, cy_s - r_in, cx_s + r_in, cy_s + r_in],
+        outline=col_inner, width=lw_in,
+    )
 
-# ── dot-matrix helpers ────────────────────────────────────────────────
+    # 180 tactical tick marks (every 2 degrees)
+    for deg_i in range(180):
+        deg = float(deg_i * 2)
+        if 156.0 <= deg <= 204.0:
+            continue
 
-def _dot_matrix_icon(matrix, W, H, col="#E87A35", cell=1.8):
-    rows = len(matrix)
-    cols_l = max(len(r) for r in matrix)
-    img = _new(W, H)
-    d = ImageDraw.Draw(img)
-    ox = (W - cols_l * cell) / 2.0
-    oy = (H - rows * cell) / 2.0
-    rr = (cell / 2.0) * SS
-    for ri, row in enumerate(matrix):
-        for ci, v in enumerate(row):
-            if v:
-                px = ox + ci * cell + cell / 2.0
-                py = oy + ri * cell + cell / 2.0
-                d.ellipse([px * SS - rr, py * SS - rr, px * SS + rr, py * SS + rr],
-                          fill=col)
-    return _down(img, W, H)
+        is_major = (int(round(deg)) % 30 == 0)
+        is_mid = (not is_major) and (int(round(deg)) % 10 == 0)
 
+        if is_major:
+            length, lw, col = 10.5, 1.8, hex_to_rgb("#C49F5E") + (255,)
+        elif is_mid:
+            length, lw, col = 7.5, 1.2, hex_to_rgb("#9E7D48") + (255,)
+        else:
+            length, lw, col = 4.5, 0.8, hex_to_rgb("#6E5734") + (255,)
 
-def gen_icon_hr():
-    m = [
-        [0,1,1,0,0,0,1,1,0],
-        [1,1,1,1,0,1,1,1,1],
-        [1,1,1,1,1,1,1,1,1],
-        [1,1,1,1,1,1,1,1,1],
-        [0,1,1,1,1,1,1,1,0],
-        [0,0,1,1,1,1,1,0,0],
-        [0,0,0,1,1,1,0,0,0],
+        r_start = 218.5 * SS
+        r_end = (218.5 - length) * SS
+        x1, y1 = polar(r_start / SS, deg)
+        x2, y2 = polar(r_end / SS, deg)
+        d.line([x1, y1, x2, y2], fill=col, width=int(round(lw * SS)))
+
+    # Bottom ruler ticks (156.0 to 204.0 step 1.5)
+    n_steps = int(round((204.0 - 156.0) / 1.5)) + 1
+    for i in range(n_steps):
+        deg = 156.0 + i * 1.5
+        if 172.0 <= deg <= 188.0:
+            continue
+
+        length = 6.0
+        # Longer ticks near specific angles
+        for special in [160.0, 165.0, 170.0, 190.0, 195.0, 200.0]:
+            if abs(deg - special) < 0.76:
+                length = 8.0
+                break
+
+        r_start = 218.5 * SS
+        r_end = (218.5 - length) * SS
+        x1, y1 = polar(r_start / SS, deg)
+        x2, y2 = polar(r_end / SS, deg)
+        col = hex_to_rgb("#9E7D48") + (255,)
+        d.line([x1, y1, x2, y2], fill=col, width=int(round(0.9 * SS)))
+
+    # Arc-rotated tick numbers at radius 200px
+    font_bezel = load_bold_font(11 * SS)
+    col_num = hex_to_rgb("#A6906A") + (255,)
+
+    labels = [
+        ("60", 0.0, 0.0),
+        ("50", 300.0, 60.0),
+        ("40", 240.0, -60.0),
+        ("20", 180.0, 60.0),
     ]
-    return _dot_matrix_icon(m, 24, 20)
+
+    for text, deg, rot_ccw in labels:
+        bbox = font_bezel.getbbox(text)
+        tw = bbox[2] - bbox[0]
+        th = bbox[3] - bbox[1]
+        pad = 4 * SS
+        tc = Image.new("RGBA", (tw + 2 * pad, th + 2 * pad), (0, 0, 0, 0))
+        td = ImageDraw.Draw(tc)
+        td.text((pad - bbox[0], pad - bbox[1]), text, font=font_bezel, fill=col_num)
+
+        rotated = tc.rotate(rot_ccw, expand=True, resample=Image.Resampling.BICUBIC)
+
+        px, py = polar(200.0, deg)
+        ox = int(round(px - rotated.width / 2.0))
+        oy = int(round(py - rotated.height / 2.0))
+        img.alpha_composite(rotated, (ox, oy))
+
+    # "PIXEL" text at bottom center (x=225, y=429)
+    font_pix = load_bold_font(10 * SS)
+    col_pix = hex_to_rgb("#B0A89F") + (255,)
+    extra_gap = 2.5 * SS
+
+    char_widths = []
+    for ch in "PIXEL":
+        bb = font_pix.getbbox(ch)
+        char_widths.append(bb[2] - bb[0])
+
+    total_w = sum(char_widths) + extra_gap * (len("PIXEL") - 1)
+    start_x = 225.0 * SS - total_w / 2.0
+    y_base = 429.0 * SS
+
+    cur_x = start_x
+    for idx, ch in enumerate("PIXEL"):
+        bb = font_pix.getbbox(ch)
+        d.text((cur_x - bb[0], y_base), ch, font=font_pix, fill=col_pix)
+        cur_x += char_widths[idx] + extra_gap
+
+    # Three-column separator lines
+    col_sep = hex_to_rgb("#1B2028") + (255,)
+    lw_sep = int(round(1.0 * SS))
+    d.line([166.0 * SS, 312.0 * SS, 166.0 * SS, 364.0 * SS], fill=col_sep, width=lw_sep)
+    d.line([284.0 * SS, 312.0 * SS, 284.0 * SS, 364.0 * SS], fill=col_sep, width=lw_sep)
+
+    final = img.resize((W, H), Image.Resampling.LANCZOS)
+    save_png(final, "dial_bezel.png")
 
 
-def gen_icon_steps():
-    # left foot (higher), right foot (lower)
-    m = [
-        [0,1,1,0,0,0,1,1,0],
-        [1,1,1,0,0,0,1,1,1],
-        [1,1,1,0,0,0,1,1,1],
-        [0,1,1,0,0,0,0,1,1],
-        [0,0,0,0,0,0,1,1,1],
-        [0,0,0,0,0,0,1,1,0],
-        [0,0,0,0,0,0,0,1,0],
+# ===================================================================
+# 3. Seven-segment digit display
+# ===================================================================
+def _skew_x(x_orig, y_orig, top_y, bot_y):
+    """Apply right-skew: +3px at top, -3px at bottom (linear interpolation)."""
+    t = (y_orig - top_y) / (bot_y - top_y)
+    return x_orig + 3.0 * (1.0 - 2.0 * t)
+
+
+def _hex_seg(cx, cy, hw, hh, ch):
+    """Classic 45-degree chamfered hexagon for a seven-segment segment."""
+    return [
+        (cx - hw + ch, cy - hh),
+        (cx + hw - ch, cy - hh),
+        (cx + hw, cy - hh + ch),
+        (cx + hw, cy + hh - ch),
+        (cx + hw - ch, cy + hh),
+        (cx - hw + ch, cy + hh),
+        (cx - hw, cy + hh - ch),
+        (cx - hw, cy - hh + ch),
     ]
-    return _dot_matrix_icon(m, 24, 20)
 
 
-def gen_icon_kcal():
-    m = [
-        [0,0,0,1,0,0,0],
-        [0,0,1,1,1,0,0],
-        [0,1,1,0,1,1,0],
-        [1,1,0,0,0,1,1],
-        [1,1,0,0,0,1,1],
-        [0,1,1,0,1,1,0],
-        [0,0,1,1,1,0,0],
-    ]
-    return _dot_matrix_icon(m, 24, 20)
+def _draw_seg7(canvas, digit_x, digit, color):
+    """Draw one seven-segment digit on a 4x supersampled canvas."""
+    d = ImageDraw.Draw(canvas)
 
+    # Target (1x) geometry
+    L, R = 5.0, 59.0
+    T, B = 4.0, 98.0
+    W_D, H_D = R - L, B - T  # 54, 94
 
-# ── 7-segment digit rendering ────────────────────────────────────────
+    thk = 12.5
+    gap = 2.2
+    chf = 3.0
 
-def _seg_polys():
-    """Return dict of segment name → polygon points in a 56×84 space."""
-    # key coordinates (before italic skew)
-    L, R = 6.0, 50.0
-    T, M, B = 6.0, 42.0, 78.0
-    TH = 9.0          # segment thickness
-    GAP = 2.5         # gap between segments
-    ht = TH / 2.0
+    mid_x = (L + R) / 2.0
+    mid_y = (T + B) / 2.0
 
-    def h_seg(y):
-        """Horizontal segment centred at y."""
-        return [
-            (L + ht, y - ht),
-            (R - ht, y - ht),
-            (R, y),
-            (R - ht, y + ht),
-            (L + ht, y + ht),
-            (L, y),
-        ]
+    # Segment half-lengths and centers (in 1x coords)
+    h_half = W_D / 2.0 - thk / 2.0 - gap
+    v_half = H_D / 4.0 - thk / 2.0 - gap * 1.5
 
-    def v_seg(x, y1, y2):
-        """Vertical segment from y1 to y2 at x."""
-        return [
-            (x - ht, y1 + ht),
-            (x, y1),
-            (x + ht, y1 + ht),
-            (x + ht, y2 - ht),
-            (x, y2),
-            (x - ht, y2 - ht),
-        ]
-
-    return {
-        'a': h_seg(T),
-        'b': v_seg(R, T + GAP, M - GAP / 2),
-        'c': v_seg(R, M + GAP / 2, B - GAP),
-        'd': h_seg(B),
-        'e': v_seg(L, M + GAP / 2, B - GAP),
-        'f': v_seg(L, T + GAP, M - GAP / 2),
-        'g': h_seg(M),
+    seg_defs = {
+        'a': (mid_x, T + thk / 2.0, h_half, thk / 2.0),
+        'g': (mid_x, mid_y, h_half, thk / 2.0),
+        'd': (mid_x, B - thk / 2.0, h_half, thk / 2.0),
+        'f': (L + thk / 2.0, mid_y - v_half / 2.0 - gap * 0.5, thk / 2.0, v_half),
+        'b': (R - thk / 2.0, mid_y - v_half / 2.0 - gap * 0.5, thk / 2.0, v_half),
+        'e': (L + thk / 2.0, mid_y + v_half / 2.0 + gap * 0.5, thk / 2.0, v_half),
+        'c': (R - thk / 2.0, mid_y + v_half / 2.0 + gap * 0.5, thk / 2.0, v_half),
     }
 
+    digit_map = {
+        0: "abcdef",
+        1: "bc",
+        2: "abdeg",
+        3: "abcdg",
+        4: "bcfg",
+        5: "acdfg",
+        6: "acdefg",
+        7: "abc",
+        8: "abcdefg",
+        9: "abcdfg",
+    }
 
-_SEG_MAP = {
-    '0': "abcdef",
-    '1': "bc",
-    '2': "abdeg",
-    '3': "abcdg",
-    '4': "bcfg",
-    '5': "acdfg",
-    '6': "acdefg",
-    '7': "abc",
-    '8': "abcdefg",
-    '9': "abcdfg",
-}
+    active = digit_map.get(digit, "")
 
-# Italic skew: shift x by factor proportional to (maxY - y)
-_SKEW = 0.035   # ~2–3 px over 84 px height
-
-
-def _skew_x(x, y):
-    return x + (84.0 - y) * _SKEW
-
-
-def _draw_seg7(d, segs_on, col, ox=0, oy=0):
-    polys = _seg_polys()
-    for name in "abcdefg":
-        if name not in segs_on:
-            continue
-        pts = [(ox + _skew_x(px, py), oy + py) for px, py in polys[name]]
-        d.polygon([(x * SS, y * SS) for x, y in pts], fill=col)
+    for seg_name in active:
+        cx1, cy1, hw1, hh1 = seg_defs[seg_name]
+        pts_1x = []
+        for px, py in _hex_seg(cx1, cy1, hw1, hh1, chf):
+            sx = _skew_x(px, py, T, B)
+            pts_1x.append((sx * SS, py * SS))
+        d.polygon(pts_1x, fill=color)
 
 
-def gen_seg7_digit(digit):
-    W, H = 56, 84
-    img = _new(W, H)
-    d = ImageDraw.Draw(img)
-    segs = _SEG_MAP[str(digit)]
-    _draw_seg7(d, segs, "#F1F5F9")
-    return _down(img, W, H)
+def generate_seg7_digits():
+    col_on = hex_to_rgb("#F4F8FF") + (255,)
+
+    for digit in range(10):
+        W, H = 64, 102
+        img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
+        _draw_seg7(img, 0, digit, col_on)
+        final = img.resize((W, H), Image.Resampling.LANCZOS)
+        save_png(final, f"seg7_{digit}.png")
 
 
-def gen_seg7_colon():
-    W, H = 24, 84
-    img = _new(W, H)
-    d = ImageDraw.Draw(img)
-    col = "#BAE6FD"
-    sz = 9.0
-    for cy in [28.0, 56.0]:
-        cx = 12.0
-        r = sz / 2.0
-        # rounded square via polygon approximation (octagon)
-        pts = []
-        for k in range(8):
-            a = math.radians(k * 45 - 22.5)
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-        d.polygon([(x * SS, y * SS) for x, y in pts], fill=col)
-    return _down(img, W, H)
-
-
-def gen_seg7_ghost():
-    W, H = 248, 84
-    img = _new(W, H)
-    d = ImageDraw.Draw(img)
-    col = "#12171F"
-    # layout: 56 + 56 + 24 + 56 + 56 = 248
-    offsets = [0, 56, 112, 136, 192]
-    for ox in offsets[:2]:
-        _draw_seg7(d, "abcdefg", col, ox=ox)
-    # colon dots at offset 112
-    sz = 9.0
-    r = sz / 2.0
-    for cy in [28.0, 56.0]:
-        cx = 112 + 12.0
-        pts = []
-        for k in range(8):
-            a = math.radians(k * 45 - 22.5)
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-        d.polygon([(x * SS, y * SS) for x, y in pts], fill=col)
-    for ox in offsets[3:]:
-        _draw_seg7(d, "abcdefg", col, ox=ox)
-    return _down(img, W, H)
-
-
-# ── preview ───────────────────────────────────────────────────────────
-
-def gen_preview(assets):
-    W, H = 450, 450
-    img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 255))
-
-    def paste(name, x, y):
-        a = assets[name]
-        img.paste(a, (int(x * SS), int(y * SS)), a)
-
-    # layer images
-    paste("dial_bezel", 0, 0)
-    paste("world_map", 115, 38)
-    paste("sun_dot", 216, 72)
-    paste("icon_bell", 312, 104)
-
+def generate_seg7_colon():
+    W, H = 26, 102
+    img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
 
-    # ── top-left weather ──
-    f21 = _font(EN_B, 21 * SS)
-    txt = "19°"
-    bb = d.textbbox((0, 0), txt, font=f21)
-    tw = (bb[2] - bb[0]) / SS
-    d.text(((80 - tw) * SS, 56 * SS), txt, fill="#FFFFFF", font=f21)
+    col = hex_to_rgb("#CCFBF1") + (255,)
+    cx_s = 13.0 * SS
+    dot_r = 5.5 * SS  # radius for 11x11 square -> half = 5.5
+    corner_r = 2.2 * SS
 
-    f13 = _font(EN_B, 13 * SS)
-    txt2 = "19°/29°"
-    bb2 = d.textbbox((0, 0), txt2, font=f13)
-    tw2 = (bb2[2] - bb2[0]) / SS
-    d.text(((80 - tw2) * SS, 78 * SS), txt2, fill="#CBD5E1", font=f13)
+    for cy_1x in [34.0, 68.0]:
+        cy_s = cy_1x * SS
+        x0 = cx_s - dot_r
+        y0 = cy_s - dot_r
+        x1 = cx_s + dot_r
+        y1 = cy_s + dot_r
+        d.rounded_rectangle([x0, y0, x1, y1], radius=corner_r, fill=col)
 
-    # ── centre-top date ──
-    f15 = _font(EN_B, 15 * SS)
-    for txt, y in [("2026-09-07", 114), ("週一 33", 135)]:
-        bb = d.textbbox((0, 0), txt, font=f15)
-        tw = (bb[2] - bb[0]) / SS
-        th = (bb[3] - bb[1]) / SS
-        d.text(((225 - tw / 2) * SS, (y - th / 2) * SS), txt, fill="#FFFFFF", font=f15)
+    final = img.resize((W, H), Image.Resampling.LANCZOS)
+    save_png(final, "seg7_colon.png")
 
-    f12 = _font(EN_B, 12 * SS)
-    txt = "MON"
-    bb = d.textbbox((0, 0), txt, font=f12)
-    tw = (bb[2] - bb[0]) / SS
-    th = (bb[3] - bb[1]) / SS
-    d.text(((225 - tw / 2) * SS, (156 - th / 2) * SS), txt, fill="#4ADE80", font=f12)
 
-    # ── top-right sunrise/sunset ──
-    for txt, y, col in [("05:39", 126, "#FFFFFF"), ("18:16", 150, "#CBD5E1")]:
-        bb = d.textbbox((0, 0), txt, font=f15)
-        tw = (bb[2] - bb[0]) / SS
-        th = (bb[3] - bb[1]) / SS
-        d.text(((400 - tw) * SS, (y - th / 2) * SS), txt, fill=col, font=f15)
+def generate_seg7_ghost():
+    W, H = 282, 102
+    img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
 
-    # ── left steps bar ──
-    bx, by, bw, bh = 56, 190, 8, 94
-    d.rectangle([bx * SS, by * SS, (bx + bw) * SS, (by + bh) * SS], fill="#262C36")
-    fill_h = int(bh * 0.70)
-    d.rectangle([bx * SS, (by + bh - fill_h) * SS,
-                 (bx + bw) * SS, (by + bh) * SS], fill="#E2F1FF")
+    col_ghost = hex_to_rgb("#1E2733") + (255,)
 
-    # ── centre time ──
-    paste("seg7_ghost", 101, 195)
-    digit_seq = ['2', '0', ':', '1', '5']
-    tx = 101
-    for ch in digit_seq:
-        if ch == ':':
-            paste("seg7_colon", tx, 195)
-            tx += 24
-        else:
-            paste(f"seg7_{ch}", tx, 195)
-            tx += 56
+    # Draw four "8" digits at x offsets 0, 64, 154, 218
+    for x_off in [0, 64, 154, 218]:
+        _draw_seg7(img, x_off, 8, col_ghost)
 
-    # ── right readiness bar ──
-    bx2, by2, bw2, bh2 = 386, 188, 8, 94
-    d.rectangle([bx2 * SS, by2 * SS, (bx2 + bw2) * SS, (by2 + bh2) * SS], fill="#262C36")
-    fill_h2 = int(bh2 * 0.78)
-    d.rectangle([bx2 * SS, (by2 + bh2 - fill_h2) * SS,
-                 (bx2 + bw2) * SS, (by2 + bh2) * SS], fill="#34D399")
+    # Draw colon at x offset 128
+    d = ImageDraw.Draw(img)
+    col_c = hex_to_rgb("#1E2733") + (255,)
+    cx_s = (128.0 + 13.0) * SS
+    dot_r = 5.5 * SS
+    corner_r = 2.2 * SS
 
-    # ── bottom three columns ──
-    f16 = _font(EN_B, 16 * SS)
-    f10b = _font(EN_B, 10 * SS)
-    cols = [
-        (120, "icon_hr", "83", "HR"),
-        (225, "icon_steps", "3604", "STEPS"),
-        (330, "icon_kcal", "1909", "KCAL"),
+    for cy_1x in [34.0, 68.0]:
+        cy_s = cy_1x * SS
+        d.rounded_rectangle(
+            [cx_s - dot_r, cy_s - dot_r, cx_s + dot_r, cy_s + dot_r],
+            radius=corner_r, fill=col_c,
+        )
+
+    # Downscale to 1x first
+    final = img.resize((W, H), Image.Resampling.LANCZOS)
+
+    # Apply 2px dither grid mask: reduce alpha for pixels where (x%2==1 and y%2==1)
+    pixels = final.load()
+    for y in range(H):
+        for x in range(W):
+            if x % 2 == 1 and y % 2 == 1:
+                r, g, b, a = pixels[x, y]
+                pixels[x, y] = (r, g, b, int(a * 0.35))
+
+    save_png(final, "seg7_ghost.png")
+
+
+# ===================================================================
+# 4. Dot-matrix orange icons (28x24 RGBA)
+# ===================================================================
+def _draw_dot_matrix(canvas_1x, pattern, color, dot_spacing=2.1, dot_radius=0.85):
+    """Draw a dot-matrix icon on a 1x canvas."""
+    d = ImageDraw.Draw(canvas_1x)
+    rows = len(pattern)
+    cols = max(len(row) for row in pattern) if pattern else 0
+
+    total_w = (cols - 1) * dot_spacing + 2 * dot_radius
+    total_h = (rows - 1) * dot_spacing + 2 * dot_radius
+
+    ox = (28.0 - total_w) / 2.0 + dot_radius
+    oy = (24.0 - total_h) / 2.0 + dot_radius
+
+    for ry, row in enumerate(pattern):
+        for rx, val in enumerate(row):
+            if val:
+                cx = ox + rx * dot_spacing
+                cy = oy + ry * dot_spacing
+                d.ellipse(
+                    [cx - dot_radius, cy - dot_radius,
+                     cx + dot_radius, cy + dot_radius],
+                    fill=color,
+                )
+
+
+def generate_icons():
+    col_orange = hex_to_rgb("#F08238") + (255,)
+
+    # Heart icon (11x9)
+    heart = [
+        [0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
     ]
-    for cx_c, icon_name, val, label in cols:
-        paste(icon_name, cx_c - 12, 306)
-        # value
-        bb = d.textbbox((0, 0), val, font=f16)
-        tw = (bb[2] - bb[0]) / SS
-        th = (bb[3] - bb[1]) / SS
-        d.text(((cx_c - tw / 2) * SS, (330 - th / 2) * SS), val, fill="#FFFFFF", font=f16)
-        # label
-        bb = d.textbbox((0, 0), label, font=f10b)
-        tw = (bb[2] - bb[0]) / SS
-        th = (bb[3] - bb[1]) / SS
-        d.text(((cx_c - tw / 2) * SS, (354 - th / 2) * SS), label, fill="#9CA3AF", font=f10b)
 
-    # ── bottom battery bar ──
-    bx3, by3, bw3, bh3 = 145, 378, 160, 5
-    d.rectangle([bx3 * SS, by3 * SS, (bx3 + bw3) * SS, (by3 + bh3) * SS], fill="#262C36")
-    fill_w = int(bw3 * 0.64)
-    d.rectangle([bx3 * SS, by3 * SS, (bx3 + fill_w) * SS, (by3 + bh3) * SS], fill="#CBD5E1")
+    # Footsteps icon (11x9) - left foot higher, right foot lower
+    steps = [
+        [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ]
 
-    f14 = _font(EN_B, 14 * SS)
-    txt = "64%"
-    bb = d.textbbox((0, 0), txt, font=f14)
-    tw = (bb[2] - bb[0]) / SS
-    th = (bb[3] - bb[1]) / SS
-    d.text(((225 - tw / 2) * SS, (386 - th / 2) * SS), txt, fill="#FFFFFF", font=f14)
+    # Flame icon (11x9) - pointed top, full bottom, dark holes inside
+    flame = [
+        [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+        [0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0],
+        [0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0],
+        [0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0],
+        [1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+    ]
 
-    return _down(img, W, H)
+    for name, pattern in [("icon_hr.png", heart),
+                          ("icon_steps.png", steps),
+                          ("icon_kcal.png", flame)]:
+        W, H = 28, 24
+        img_1x = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        _draw_dot_matrix(img_1x, pattern, col_orange)
+
+        # Supersample: upscale, then downscale for smooth edges
+        big = img_1x.resize((W * SS, H * SS), Image.Resampling.NEAREST)
+        final = big.resize((W, H), Image.Resampling.LANCZOS)
+        save_png(final, name)
 
 
-# ── main ──────────────────────────────────────────────────────────────
+# ===================================================================
+# 5. sun_dot.png and icon_bell.png (18x18 RGBA)
+# ===================================================================
+def generate_sun_dot():
+    W, H = 18, 18
+    img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
 
+    cx_s, cy_s = 9.0 * SS, 9.0 * SS
+
+    # Outer glow: radius 8.2 to 4.0 px, color #F59E0B, alpha 15->165
+    col_glow = hex_to_rgb("#F59E0B")
+    steps = 60
+    for i in range(steps):
+        t = i / float(steps - 1)
+        r_px = 8.2 - (8.2 - 4.0) * t
+        alpha = int(15 + (165 - 15) * t)
+        r_s = r_px * SS
+        d.ellipse(
+            [cx_s - r_s, cy_s - r_s, cx_s + r_s, cy_s + r_s],
+            fill=col_glow + (alpha,),
+        )
+
+    # Center solid: radius 3.9px, color #FEF08A, alpha 255
+    col_center = hex_to_rgb("#FEF08A")
+    r_c = 3.9 * SS
+    d.ellipse(
+        [cx_s - r_c, cy_s - r_c, cx_s + r_c, cy_s + r_c],
+        fill=col_center + (255,),
+    )
+
+    final = img.resize((W, H), Image.Resampling.LANCZOS)
+    save_png(final, "sun_dot.png")
+
+
+def generate_bell():
+    W, H = 18, 18
+    img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    col = hex_to_rgb("#38BDF8") + (255,)
+    lw = int(round(1.2 * SS))
+
+    # Top ring (small circle at top of bell)
+    ring_cx, ring_cy = 9.0 * SS, 2.5 * SS
+    ring_r = 1.2 * SS
+    d.ellipse(
+        [ring_cx - ring_r, ring_cy - ring_r, ring_cx + ring_r, ring_cy + ring_r],
+        outline=col, width=lw,
+    )
+
+    # Bell body: trapezoid-ish shape using arc and lines
+    # Top of bell body at y=4.5, bottom at y=13.5
+    top_y = 4.5 * SS
+    bot_y = 13.5 * SS
+    top_hw = 2.0 * SS   # half-width at top
+    bot_hw = 6.0 * SS   # half-width at bottom
+    bell_cx = 9.0 * SS
+
+    # Bell sides (lines from top to bottom, slightly curved outward)
+    n_pts = 30
+    for side in [-1, 1]:
+        pts = []
+        for i in range(n_pts + 1):
+            t = i / float(n_pts)
+            y = top_y + (bot_y - top_y) * t
+            # Quadratic curve: narrow at top, wide at bottom
+            hw = top_hw + (bot_hw - top_hw) * (t ** 0.7)
+            x = bell_cx + side * hw
+            pts.append((x, y))
+        d.line(pts, fill=col, width=lw)
+
+    # Bottom rim (horizontal line)
+    d.line(
+        [bell_cx - bot_hw, bot_y, bell_cx + bot_hw, bot_y],
+        fill=col, width=lw,
+    )
+
+    # Clapper (small circle at bottom)
+    clap_cx, clap_cy = 9.0 * SS, 15.5 * SS
+    clap_r = 1.3 * SS
+    d.ellipse(
+        [clap_cx - clap_r, clap_cy - clap_r, clap_cx + clap_r, clap_cy + clap_r],
+        fill=col,
+    )
+
+    final = img.resize((W, H), Image.Resampling.LANCZOS)
+    save_png(final, "icon_bell.png")
+
+
+# ===================================================================
+# Main
+# ===================================================================
 def main():
-    os.makedirs(OUT, exist_ok=True)
+    ensure_output_dir()
 
-    assets = {}
+    print("Generating assets...")
+    print("=" * 60)
 
-    # 1. dial_bezel
-    img = gen_dial()
-    assets["dial_bezel"] = img
-    img.save(os.path.join(OUT, "dial_bezel.png"))
+    generate_world_map()
+    generate_dial_bezel()
+    generate_seg7_digits()
+    generate_seg7_colon()
+    generate_seg7_ghost()
+    generate_icons()
+    generate_sun_dot()
+    generate_bell()
 
-    # 2. world_map
-    img = gen_world_map()
-    assets["world_map"] = img
-    img.save(os.path.join(OUT, "world_map.png"))
-
-    # 3. sun_dot
-    img = gen_sun_dot()
-    assets["sun_dot"] = img
-    img.save(os.path.join(OUT, "sun_dot.png"))
-
-    # 4. icon_bell
-    img = gen_icon_bell()
-    assets["icon_bell"] = img
-    img.save(os.path.join(OUT, "icon_bell.png"))
-
-    # 5–7. dot-matrix icons
-    for name, fn in [("icon_hr", gen_icon_hr), ("icon_steps", gen_icon_steps),
-                      ("icon_kcal", gen_icon_kcal)]:
-        img = fn()
-        assets[name] = img
-        img.save(os.path.join(OUT, f"{name}.png"))
-
-    # 8. seg7 digits 0–9
-    for d in range(10):
-        key = f"seg7_{d}"
-        img = gen_seg7_digit(d)
-        assets[key] = img
-        img.save(os.path.join(OUT, f"{key}.png"))
-
-    # colon
-    img = gen_seg7_colon()
-    assets["seg7_colon"] = img
-    img.save(os.path.join(OUT, "seg7_colon.png"))
-
-    # ghost
-    img = gen_seg7_ghost()
-    assets["seg7_ghost"] = img
-    img.save(os.path.join(OUT, "seg7_ghost.png"))
-
-    # 9. preview
-    img = gen_preview(assets)
-    img.save(os.path.join(OUT, "preview.png"))
-
-    # ── report ──
-    all_files = sorted(os.listdir(OUT))
-    for fn in all_files:
-        fp = os.path.join(OUT, fn)
-        if not fn.endswith(".png"):
-            continue
-        im = Image.open(fp)
-        sz = os.path.getsize(fp)
-        print(f"{fn}  {im.size[0]}x{im.size[1]}  {sz} bytes")
+    print("=" * 60)
+    print("All 19 assets generated successfully.")
 
 
 if __name__ == "__main__":
