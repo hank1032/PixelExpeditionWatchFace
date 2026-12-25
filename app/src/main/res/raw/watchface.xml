@@ -3,6 +3,19 @@
     <Metadata key="CLOCK_TYPE" value="DIGITAL" />
     <Metadata key="PREVIEW_TIME" value="20:15:33" />
 
+    <!-- 6 套可於手錶「自訂」畫面直接切換的主題配色：
+         .0=世界地圖  .1=底排點陣圖示  .2=時間數字與冒號  .3=外框300格刻度  .4=星期強調色 -->
+    <UserConfigurations>
+        <ColorConfiguration id="theme" displayName="theme_name" defaultValue="classic">
+            <ColorOption id="classic"  displayName="theme_classic"  colors="#FFF0B862 #FFF88A3C #FFF4F8FF #FFA8A298 #FF4ADE80" />
+            <ColorOption id="arctic"   displayName="theme_arctic"   colors="#FF38BDF8 #FF7DD3FC #FFF0F9FF #FF7A8FA6 #FF38BDF8" />
+            <ColorOption id="tactical" displayName="theme_tactical" colors="#FF4ADE80 #FF22C55E #FFECFDF5 #FF78907E #FF86EFAC" />
+            <ColorOption id="crimson"  displayName="theme_crimson"  colors="#FFEF4444 #FFF97316 #FFFFF1F2 #FF9E8A8A #FFFB7185" />
+            <ColorOption id="stealth"  displayName="theme_stealth"  colors="#FFCBD5E1 #FFE2E8F0 #FFFFFFFF #FF94A3B8 #FFE2E8F0" />
+            <ColorOption id="cyber"    displayName="theme_cyber"    colors="#FFA855F7 #FF38BDF8 #FFF5F3FF #FF9B8FB5 #FFC084FC" />
+        </ColorConfiguration>
+    </UserConfigurations>
+
     <BitmapFonts>
         <BitmapFont name="seg7">
             <Character name="0" resource="seg7_0" width="64" height="102" />
@@ -20,35 +33,218 @@
     </BitmapFonts>
 
     <Scene backgroundColor="#000000">
-        <!-- 外圈暗金色細圓環、60 格刻度、60/50/40/20、底部密刻度與 PIXEL 字樣 -->
-        <PartImage x="0" y="0" width="450" height="450" alpha="255">
+        <!-- =================================================================
+             1. 主畫面專屬裝飾與動態層（單一 Group 一次切換 AOD，消除卡頓閃爍）
+             ================================================================= -->
+        <Group name="interactive_layer" x="0" y="0" width="450" height="450" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Image resource="dial_bezel" />
-        </PartImage>
 
-        <!-- 上方琥珀金點陣世界地圖（完整不切北半球，AOD 隱藏） -->
-        <PartImage x="116" y="37" width="218" height="72" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Image resource="world_map" />
-        </PartImage>
+            <!-- 外圈 300 格三層刻度、60/10/20/40/50、底部 PIXEL（隨主題變色） -->
+            <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.theme.3]">
+                <Image resource="dial_bezel" />
+            </PartImage>
 
-        <!-- 隨 UTC 時間經度即時移動的太陽黃點（歐非大陸上空，AOD 隱藏） -->
-        <PartImage x="216" y="69" width="18" height="18" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Transform target="x" value="116 + 200 * (1.0 - ((([UTC_TIMESTAMP] / 1000.0) % 86400) / 86400.0))" />
-            <Image resource="sun_dot" />
-        </PartImage>
+            <!-- 上方點陣世界地圖（隨主題變色） -->
+            <PartImage x="116" y="37" width="218" height="72" alpha="255" tintColor="[CONFIGURATION.theme.0]">
+                <Image resource="world_map" />
+            </PartImage>
 
-        <!-- 右上未讀通知藍燈提示（有未讀通知亮起，無通知熄滅，AOD 隱藏） -->
-        <PartImage x="306" y="99" width="18" height="18" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Transform target="alpha" value="([UNREAD_NOTIFICATION_COUNT] > 0 ? 255 : 0)" />
-            <Image resource="icon_bell" />
-        </PartImage>
+            <!-- 隨 UTC 時間經度即時移動的太陽黃點 -->
+            <PartImage x="216" y="69" width="18" height="18" alpha="255">
+                <Transform target="x" value="116 + 200 * (1.0 - ((([UTC_TIMESTAMP] / 1000.0) % 86400) / 86400.0))" />
+                <Image resource="sun_dot" />
+            </PartImage>
 
-        <!-- 中上日期 YYYY-MM-DD（主畫面亮白，AOD 微暗保留） -->
+            <!-- 右上未讀通知藍鈴鐺 -->
+            <PartImage x="306" y="99" width="18" height="18" alpha="0">
+                <Transform target="alpha" value="([UNREAD_NOTIFICATION_COUNT] > 0 ? 255 : 0)" />
+                <Image resource="icon_bell" />
+            </PartImage>
+
+            <!-- 繁體中文星期（週日～週六） -->
+            <Condition>
+                <Expressions>
+                    <Expression name="d_sun"><![CDATA[[DAY_OF_WEEK] == 1]]></Expression>
+                    <Expression name="d_mon"><![CDATA[[DAY_OF_WEEK] == 2]]></Expression>
+                    <Expression name="d_tue"><![CDATA[[DAY_OF_WEEK] == 3]]></Expression>
+                    <Expression name="d_wed"><![CDATA[[DAY_OF_WEEK] == 4]]></Expression>
+                    <Expression name="d_thu"><![CDATA[[DAY_OF_WEEK] == 5]]></Expression>
+                    <Expression name="d_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
+                </Expressions>
+                <Compare expression="d_sun">
+                    <PartText x="172" y="131" width="52" height="22">
+                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週日</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="d_mon">
+                    <PartText x="172" y="131" width="52" height="22">
+                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週一</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="d_tue">
+                    <PartText x="172" y="131" width="52" height="22">
+                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週二</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="d_wed">
+                    <PartText x="172" y="131" width="52" height="22">
+                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週三</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="d_thu">
+                    <PartText x="172" y="131" width="52" height="22">
+                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週四</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="d_fri">
+                    <PartText x="172" y="131" width="52" height="22">
+                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週五</Font></Text>
+                    </PartText>
+                </Compare>
+                <Default>
+                    <PartText x="172" y="131" width="52" height="22">
+                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週六</Font></Text>
+                    </PartText>
+                </Default>
+            </Condition>
+
+            <!-- 即時秒數（00～59） -->
+            <PartText x="232" y="131" width="44" height="22">
+                <Text align="START">
+                    <Font family="quantico_reg" size="15" color="#E2E8F0">
+                        <Template><![CDATA[%s]]><Parameter expression="[SECOND_Z]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <!-- 英文星期縮寫（SUN～SAT，隨主題強調色變色） -->
+            <Condition>
+                <Expressions>
+                    <Expression name="e_sun"><![CDATA[[DAY_OF_WEEK] == 1]]></Expression>
+                    <Expression name="e_mon"><![CDATA[[DAY_OF_WEEK] == 2]]></Expression>
+                    <Expression name="e_tue"><![CDATA[[DAY_OF_WEEK] == 3]]></Expression>
+                    <Expression name="e_wed"><![CDATA[[DAY_OF_WEEK] == 4]]></Expression>
+                    <Expression name="e_thu"><![CDATA[[DAY_OF_WEEK] == 5]]></Expression>
+                    <Expression name="e_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
+                </Expressions>
+                <Compare expression="e_sun">
+                    <PartText x="196" y="151" width="58" height="18" tintColor="[CONFIGURATION.theme.4]">
+                        <Text align="CENTER"><Font family="quantico_bold" size="12" color="#FFFFFF">SUN</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="e_mon">
+                    <PartText x="196" y="151" width="58" height="18" tintColor="[CONFIGURATION.theme.4]">
+                        <Text align="CENTER"><Font family="quantico_bold" size="12" color="#FFFFFF">MON</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="e_tue">
+                    <PartText x="196" y="151" width="58" height="18" tintColor="[CONFIGURATION.theme.4]">
+                        <Text align="CENTER"><Font family="quantico_bold" size="12" color="#FFFFFF">TUE</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="e_wed">
+                    <PartText x="196" y="151" width="58" height="18" tintColor="[CONFIGURATION.theme.4]">
+                        <Text align="CENTER"><Font family="quantico_bold" size="12" color="#FFFFFF">WED</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="e_thu">
+                    <PartText x="196" y="151" width="58" height="18" tintColor="[CONFIGURATION.theme.4]">
+                        <Text align="CENTER"><Font family="quantico_bold" size="12" color="#FFFFFF">THU</Font></Text>
+                    </PartText>
+                </Compare>
+                <Compare expression="e_fri">
+                    <PartText x="196" y="151" width="58" height="18" tintColor="[CONFIGURATION.theme.4]">
+                        <Text align="CENTER"><Font family="quantico_bold" size="12" color="#FFFFFF">FRI</Font></Text>
+                    </PartText>
+                </Compare>
+                <Default>
+                    <PartText x="196" y="151" width="58" height="18" tintColor="[CONFIGURATION.theme.4]">
+                        <Text align="CENTER"><Font family="quantico_bold" size="12" color="#FFFFFF">SAT</Font></Text>
+                    </PartText>
+                </Default>
+            </Condition>
+
+            <!-- 左側直條：今日步數目標達成率（5px 純黑鏤空細框，橘白漸層） -->
+            <PartDraw x="74" y="179" width="5" height="96">
+                <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                    <Stroke color="#2B323E" thickness="1" />
+                </RoundRectangle>
+            </PartDraw>
+            <Condition>
+                <Expressions>
+                    <Expression name="stepGoalDone"><![CDATA[[STEP_PERCENT] >= 100]]></Expression>
+                </Expressions>
+                <Compare expression="stepGoalDone">
+                    <PartDraw x="74" y="179" width="5" height="96">
+                        <RoundRectangle x="0" y="0" width="5" height="96" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                            <Fill color="#FFF8FAFC">
+                                <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
+                            </Fill>
+                        </RoundRectangle>
+                    </PartDraw>
+                </Compare>
+                <Default>
+                    <PartDraw x="74" y="179" width="5" height="96">
+                        <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                            <Transform target="y" value="96 * (1.0 - clamp([STEP_PERCENT] / 100.0, 0, 1))" />
+                            <Transform target="height" value="96 * clamp([STEP_PERCENT] / 100.0, 0, 1)" />
+                            <Fill color="#FFF8FAFC">
+                                <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
+                            </Fill>
+                        </RoundRectangle>
+                    </PartDraw>
+                </Default>
+            </Condition>
+
+            <!-- 中央 LCD 未點亮 3px 稀疏點點底影 88:88 -->
+            <PartImage x="84" y="176" width="282" height="102">
+                <Image resource="seg7_ghost" />
+            </PartImage>
+
+            <!-- 底部電量進度條（3.5px 細長橫條，低於 20% 轉紅警示） -->
+            <PartDraw x="145" y="366" width="160" height="4">
+                <RoundRectangle x="0" y="0" width="160" height="3.5" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                    <Fill color="#262B34" />
+                </RoundRectangle>
+            </PartDraw>
+            <Condition>
+                <Expressions>
+                    <Expression name="bat_low"><![CDATA[[BATTERY_PERCENT] < 20]]></Expression>
+                </Expressions>
+                <Compare expression="bat_low">
+                    <PartDraw x="145" y="366" width="160" height="4">
+                        <RoundRectangle x="0" y="0" width="0" height="3.5" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <Transform target="width" value="160 * clamp([BATTERY_PERCENT] / 100.0, 0, 1)" />
+                            <Fill color="#C44D4D" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Compare>
+                <Default>
+                    <PartDraw x="145" y="366" width="160" height="4">
+                        <RoundRectangle x="0" y="0" width="0" height="3.5" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <Transform target="width" value="160 * clamp([BATTERY_PERCENT] / 100.0, 0, 1)" />
+                            <Fill color="#CBD5E1" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Default>
+            </Condition>
+
+            <!-- 主畫面底部電量百分比（AOD 自動隱藏，避免被 6 點鐘系統進行中圖示遮擋） -->
+            <PartText x="185" y="375" width="80" height="22">
+                <Text align="CENTER">
+                    <Font family="quantico_reg" size="14" color="#E2E8F0">
+                        <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- =================================================================
+             2. 常亮核心層（單一 DigitalClock + 單一冒號 + 日期 + 避開底部的 AOD 電量）
+             ================================================================= -->
+        <!-- 中上日期 YYYY-MM-DD（平滑降暗進入 AOD） -->
         <PartText x="155" y="111" width="140" height="22" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="130" />
+            <Variant mode="AMBIENT" target="alpha" value="135" />
             <Text align="CENTER">
                 <Font family="quantico_reg" size="15" color="#F1F5F9">
                     <Template><![CDATA[%s-%s-%s]]>
@@ -60,141 +256,54 @@
             </Text>
         </PartText>
 
-        <!-- 繁體中文星期（週日～週六，AOD 隱藏） -->
-        <Condition>
-            <Expressions>
-                <Expression name="d_sun"><![CDATA[[DAY_OF_WEEK] == 1]]></Expression>
-                <Expression name="d_mon"><![CDATA[[DAY_OF_WEEK] == 2]]></Expression>
-                <Expression name="d_tue"><![CDATA[[DAY_OF_WEEK] == 3]]></Expression>
-                <Expression name="d_wed"><![CDATA[[DAY_OF_WEEK] == 4]]></Expression>
-                <Expression name="d_thu"><![CDATA[[DAY_OF_WEEK] == 5]]></Expression>
-                <Expression name="d_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
-            </Expressions>
-            <Compare expression="d_sun">
-                <PartText x="172" y="131" width="52" height="22" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週日</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="d_mon">
-                <PartText x="172" y="131" width="52" height="22" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週一</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="d_tue">
-                <PartText x="172" y="131" width="52" height="22" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週二</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="d_wed">
-                <PartText x="172" y="131" width="52" height="22" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週三</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="d_thu">
-                <PartText x="172" y="131" width="52" height="22" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週四</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="d_fri">
-                <PartText x="172" y="131" width="52" height="22" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週五</Font></Text>
-                </PartText>
-            </Compare>
-            <Default>
-                <PartText x="172" y="131" width="52" height="22" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週六</Font></Text>
-                </PartText>
-            </Default>
-        </Condition>
+        <!-- 單一中央超大 7 段數位時間（主畫面 255 → AOD 150 平滑淡變，零重複重繪卡頓） -->
+        <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
+                <BitmapFont family="seg7" size="102" />
+            </TimeText>
+            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
+                <BitmapFont family="seg7" size="102" />
+            </TimeText>
+        </DigitalClock>
 
-        <!-- 即時秒數（00～59，AOD 隱藏） -->
-        <PartText x="232" y="131" width="44" height="22" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Text align="START">
-                <Font family="quantico_reg" size="15" color="#E2E8F0">
-                    <Template><![CDATA[%s]]><Parameter expression="[SECOND_Z]" /></Template>
+        <!-- 單一中央冒號（平滑隨主題變色與 AOD 淡變，不搶幀不卡頓） -->
+        <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Image resource="seg7_colon" />
+        </PartImage>
+
+        <!-- AOD 專屬電量顯示（移至時間正下方 y=294，完全避開 6 點鐘系統相機／活動圖示！） -->
+        <PartText x="185" y="294" width="80" height="22" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="130" />
+            <Text align="CENTER">
+                <Font family="quantico_reg" size="14" color="#CBD5E1">
+                    <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
                 </Font>
             </Text>
         </PartText>
 
-        <!-- 綠色英文星期縮寫（SUN～SAT，AOD 隱藏） -->
-        <Condition>
-            <Expressions>
-                <Expression name="e_sun"><![CDATA[[DAY_OF_WEEK] == 1]]></Expression>
-                <Expression name="e_mon"><![CDATA[[DAY_OF_WEEK] == 2]]></Expression>
-                <Expression name="e_tue"><![CDATA[[DAY_OF_WEEK] == 3]]></Expression>
-                <Expression name="e_wed"><![CDATA[[DAY_OF_WEEK] == 4]]></Expression>
-                <Expression name="e_thu"><![CDATA[[DAY_OF_WEEK] == 5]]></Expression>
-                <Expression name="e_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
-            </Expressions>
-            <Compare expression="e_sun">
-                <PartText x="196" y="151" width="58" height="18" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER"><Font family="quantico_bold" size="12" color="#4ADE80">SUN</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="e_mon">
-                <PartText x="196" y="151" width="58" height="18" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER"><Font family="quantico_bold" size="12" color="#4ADE80">MON</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="e_tue">
-                <PartText x="196" y="151" width="58" height="18" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER"><Font family="quantico_bold" size="12" color="#4ADE80">TUE</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="e_wed">
-                <PartText x="196" y="151" width="58" height="18" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER"><Font family="quantico_bold" size="12" color="#4ADE80">WED</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="e_thu">
-                <PartText x="196" y="151" width="58" height="18" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER"><Font family="quantico_bold" size="12" color="#4ADE80">THU</Font></Text>
-                </PartText>
-            </Compare>
-            <Compare expression="e_fri">
-                <PartText x="196" y="151" width="58" height="18" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER"><Font family="quantico_bold" size="12" color="#4ADE80">FRI</Font></Text>
-                </PartText>
-            </Compare>
-            <Default>
-                <PartText x="196" y="151" width="58" height="18" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER"><Font family="quantico_bold" size="12" color="#4ADE80">SAT</Font></Text>
-                </PartText>
-            </Default>
-        </Condition>
+        <!-- =================================================================
+             3. 全部 8 個可點擊自訂 ComplicationSlot（WFF v2 上限 8 格）
+             ================================================================= -->
 
-        <!-- 自訂槽位 1：左上主位（天氣溫度，無藍牙圖示，AOD 隱藏） -->
-        <ComplicationSlot x="50" y="117" width="108" height="30" slotId="1" displayName="slot_weather_main"
-            supportedTypes="SHORT_TEXT EMPTY">
-            <BoundingRoundBox x="0" y="0" width="108" height="30" outlinePadding="2.0" />
+        <!-- 槽位 1：左上主位（天氣溫度，支援 SHORT_TEXT / RANGED_VALUE） -->
+        <ComplicationSlot x="48" y="114" width="110" height="30" slotId="1" displayName="slot_weather_main"
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
+            <BoundingRoundBox x="0" y="0" width="110" height="30" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <Complication type="SHORT_TEXT">
+                <Group name="s1_short_text" x="0" y="0" width="110" height="30" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                 <Condition>
                     <Expressions>
-                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="s1_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                     </Expressions>
-                    <Compare expression="hasIcon">
-                        <PartImage x="14" y="5" width="20" height="20" alpha="255" tintColor="#E2E8F0">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Compare expression="s1_icon">
+                        <PartImage x="14" y="5" width="20" height="20" tintColor="#E2E8F0">
                             <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                         </PartImage>
-                        <PartText x="38" y="2" width="66" height="26" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartText x="38" y="2" width="68" height="26">
                             <Text align="START" ellipsis="TRUE">
                                 <Font family="quantico_bold" size="20" color="#F8FAFC">
                                     <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -203,8 +312,7 @@
                         </PartText>
                     </Compare>
                     <Default>
-                        <PartText x="4" y="2" width="100" height="26" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartText x="4" y="2" width="102" height="26">
                             <Text align="END" ellipsis="TRUE">
                                 <Font family="quantico_bold" size="20" color="#F8FAFC">
                                     <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -213,85 +321,206 @@
                         </PartText>
                     </Default>
                 </Condition>
+                            </Group>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Group name="s1_ranged_value" x="0" y="0" width="110" height="30" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Condition>
+                    <Expressions>
+                        <Expression name="s1r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="s1r_icon">
+                        <PartImage x="14" y="5" width="20" height="20" tintColor="#E2E8F0">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="38" y="2" width="68" height="26">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartText x="4" y="2" width="102" height="26">
+                            <Text align="END" ellipsis="TRUE">
+                                <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+                            </Group>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 自訂槽位 2：左上副位（高低溫／降雨／海拔等，AOD 隱藏） -->
-        <ComplicationSlot x="52" y="146" width="104" height="24" slotId="2" displayName="slot_weather_sub"
-            supportedTypes="SHORT_TEXT EMPTY">
-            <BoundingRoundBox x="0" y="0" width="104" height="24" outlinePadding="2.0" />
+        <!-- 槽位 2：左上副位（保留空白=自動顯示 WFF v2 原生今日高低溫；綁定降雨機率等則放大加粗顯示！） -->
+        <ComplicationSlot x="46" y="145" width="112" height="27" slotId="2" displayName="slot_weather_sub"
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
+            <BoundingRoundBox x="0" y="0" width="112" height="27" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <Complication type="SHORT_TEXT">
-                <PartText x="0" y="1" width="100" height="22" alpha="255">
+                <Group name="s2_short_text" x="0" y="0" width="112" height="27" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="END" ellipsis="TRUE">
-                        <Font family="quantico_reg" size="13" color="#CBD5E1">
+                <Condition>
+                    <Expressions>
+                        <Expression name="s2_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="s2_icon">
+                        <PartImage x="18" y="4" width="18" height="18" tintColor="#38BDF8">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="40" y="1" width="68" height="24">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="quantico_bold" size="17" color="#F1F5F9">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartText x="4" y="1" width="104" height="24">
+                            <Text align="END" ellipsis="TRUE">
+                                <Font family="quantico_bold" size="17" color="#F1F5F9">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+                            </Group>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Group name="s2_ranged_value" x="0" y="0" width="112" height="27" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Condition>
+                    <Expressions>
+                        <Expression name="s2r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="s2r_icon">
+                        <PartImage x="18" y="4" width="18" height="18" tintColor="#38BDF8">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="40" y="1" width="68" height="24">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="quantico_bold" size="17" color="#F1F5F9">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartText x="4" y="1" width="104" height="24">
+                            <Text align="END" ellipsis="TRUE">
+                                <Font family="quantico_bold" size="17" color="#F1F5F9">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+                            </Group>
+            </Complication>
+            <Complication type="EMPTY">
+                <Group name="s2_empty" x="0" y="0" width="112" height="27" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                <!-- 未綁定時自動顯示 Wear OS 5 原生今日最低／最高溫（如 19°/29°） -->
+                <Condition>
+                    <Expressions>
+                        <Expression name="has_hilo"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
+                    </Expressions>
+                    <Compare expression="has_hilo">
+                        <PartText x="4" y="3" width="104" height="22">
+                            <Text align="END" ellipsis="TRUE">
+                                <Font family="quantico_reg" size="14" color="#CBD5E1">
+                                    <Template><![CDATA[%d°/%d°]]>
+                                        <Parameter expression="[WEATHER.DAY_TEMPERATURE_LOW]" />
+                                        <Parameter expression="[WEATHER.DAY_TEMPERATURE_HIGH]" />
+                                    </Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                </Condition>
+                            </Group>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- 槽位 3：右上主位（預設日出日落，支援 SHORT_TEXT / RANGED_VALUE） -->
+        <ComplicationSlot x="294" y="120" width="104" height="24" slotId="3" displayName="slot_sunrise"
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
+            <BoundingRoundBox x="0" y="0" width="104" height="24" outlinePadding="2.0" />
+            <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <Group name="s3_short_text" x="0" y="0" width="104" height="24" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Condition>
+                    <Expressions>
+                        <Expression name="s3_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="s3_icon">
+                        <PartImage x="2" y="4" width="16" height="16" tintColor="#38BDF8">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="22" y="1" width="80" height="22">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="quantico_reg" size="14" color="#F1F5F9">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartImage x="0" y="3" width="20" height="18">
+                            <Image resource="icon_sunrise" />
+                        </PartImage>
+                        <PartText x="22" y="1" width="80" height="22">
+                            <Text align="START" ellipsis="TRUE">
+                                <Font family="quantico_reg" size="14" color="#F1F5F9">
+                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+                            </Group>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Group name="s3_ranged_value" x="0" y="0" width="104" height="24" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartImage x="0" y="3" width="20" height="18">
+                    <Image resource="icon_sunrise" />
+                </PartImage>
+                <PartText x="22" y="1" width="80" height="22">
+                    <Text align="START" ellipsis="TRUE">
+                        <Font family="quantico_reg" size="14" color="#F1F5F9">
                             <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                         </Font>
                     </Text>
                 </PartText>
+                            </Group>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 自訂槽位 3：右上主位（預設日出日落，AOD 隱藏） -->
-        <ComplicationSlot x="294" y="120" width="104" height="24" slotId="3" displayName="slot_sunrise"
-            supportedTypes="SHORT_TEXT EMPTY">
-            <BoundingRoundBox x="0" y="0" width="104" height="24" outlinePadding="2.0" />
-            <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT" />
-            <Complication type="SHORT_TEXT">
-                <Condition>
-                    <Expressions>
-                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                    </Expressions>
-                    <Compare expression="hasIcon">
-                        <PartImage x="2" y="4" width="16" height="16" alpha="255" tintColor="#38BDF8">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                        </PartImage>
-                        <PartText x="22" y="1" width="80" height="22" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_reg" size="14" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                    <Default>
-                        <PartImage x="0" y="3" width="20" height="18" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <Image resource="icon_sunrise" />
-                        </PartImage>
-                        <PartText x="22" y="1" width="80" height="22" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_reg" size="14" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Default>
-                </Condition>
-            </Complication>
-        </ComplicationSlot>
-
-        <!-- 自訂槽位 4：右上副位（預設世界時鐘／可改鬧鐘等，AOD 隱藏） -->
+        <!-- 槽位 4：右上副位（預設世界時鐘／可自訂鬧鐘、行程、紫外線等） -->
         <ComplicationSlot x="294" y="145" width="104" height="24" slotId="4" displayName="slot_right_sub"
-            supportedTypes="SHORT_TEXT EMPTY">
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
             <BoundingRoundBox x="0" y="0" width="104" height="24" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="WORLD_CLOCK" defaultSystemProviderType="SHORT_TEXT" />
             <Complication type="SHORT_TEXT">
+                <Group name="s4_short_text" x="0" y="0" width="104" height="24" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                 <Condition>
                     <Expressions>
-                        <Expression name="hasIcon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="s4_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                     </Expressions>
-                    <Compare expression="hasIcon">
-                        <PartImage x="2" y="4" width="16" height="16" alpha="255" tintColor="#64748B">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Compare expression="s4_icon">
+                        <PartImage x="2" y="4" width="16" height="16" tintColor="#60A5FA">
                             <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                         </PartImage>
-                        <PartText x="22" y="1" width="80" height="22" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartText x="22" y="1" width="80" height="22">
                             <Text align="START" ellipsis="TRUE">
                                 <Font family="quantico_reg" size="14" color="#CBD5E1">
                                     <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -300,12 +529,10 @@
                         </PartText>
                     </Compare>
                     <Default>
-                        <PartImage x="0" y="3" width="20" height="18" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartImage x="0" y="3" width="20" height="18">
                             <Image resource="icon_sunset" />
                         </PartImage>
-                        <PartText x="22" y="1" width="80" height="22" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartText x="22" y="1" width="80" height="22">
                             <Text align="START" ellipsis="TRUE">
                                 <Font family="quantico_reg" size="14" color="#CBD5E1">
                                     <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -314,92 +541,35 @@
                         </PartText>
                     </Default>
                 </Condition>
+                            </Group>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Group name="s4_ranged_value" x="0" y="0" width="104" height="24" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartImage x="0" y="3" width="20" height="18">
+                    <Image resource="icon_sunset" />
+                </PartImage>
+                <PartText x="22" y="1" width="80" height="22">
+                    <Text align="START" ellipsis="TRUE">
+                        <Font family="quantico_reg" size="14" color="#CBD5E1">
+                            <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+                            </Group>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 左側直條：今日步數目標達成率（5px 對稱括號條，未滿處純黑鏤空細框，橘白漸層，AOD 隱藏） -->
-        <PartDraw x="74" y="179" width="5" height="96" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
-                <Stroke color="#2B323E" thickness="1" />
-            </RoundRectangle>
-        </PartDraw>
-        <Condition>
-            <Expressions>
-                <Expression name="stepGoalDone"><![CDATA[[STEP_PERCENT] >= 100]]></Expression>
-            </Expressions>
-            <Compare expression="stepGoalDone">
-                <PartDraw x="74" y="179" width="5" height="96" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="0" width="5" height="96" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                        <Fill color="#FFF8FAFC">
-                            <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
-                        </Fill>
-                    </RoundRectangle>
-                </PartDraw>
-            </Compare>
-            <Default>
-                <PartDraw x="74" y="179" width="5" height="96" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                        <Transform target="y" value="96 * (1.0 - clamp([STEP_PERCENT] / 100.0, 0, 1))" />
-                        <Transform target="height" value="96 * clamp([STEP_PERCENT] / 100.0, 0, 1)" />
-                        <Fill color="#FFF8FAFC">
-                            <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
-                        </Fill>
-                    </RoundRectangle>
-                </PartDraw>
-            </Default>
-        </Condition>
-
-        <!-- 中央 LCD 未點亮底影 88:88（AOD 隱藏） -->
-        <PartImage x="84" y="176" width="282" height="102" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Image resource="seg7_ghost" />
-        </PartImage>
-
-        <!-- 中央超大 7 段數位時間（主畫面，跟隨系統 24H/12H） -->
-        <DigitalClock x="84" y="176" width="282" height="102" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                <BitmapFont family="seg7" size="102" />
-            </TimeText>
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                <BitmapFont family="seg7" size="102" />
-            </TimeText>
-        </DigitalClock>
-
-        <!-- 中央閃爍冒號（主畫面每秒切換亮暗，AOD 隱藏） -->
-        <PartImage x="212" y="176" width="26" height="102" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Transform target="alpha" value="(([SECOND] % 2) == 0 ? 255 : 40)" />
-            <Image resource="seg7_colon" />
-        </PartImage>
-
-        <!-- AOD 專屬精簡暗化時間（常亮不閃爍，降低亮度防烙印） -->
-        <DigitalClock x="84" y="176" width="282" height="102" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="140" />
-            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                <BitmapFont family="seg7" size="102" />
-            </TimeText>
-            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                <BitmapFont family="seg7" size="102" />
-            </TimeText>
-        </DigitalClock>
-        <PartImage x="212" y="176" width="26" height="102" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="140" />
-            <Image resource="seg7_colon" />
-        </PartImage>
-
-        <!-- 自訂槽位 5：右側每日準備度進度條（Fitbit 綁定，高綠 65+ / 中橘 30-64 / 低紅 <30，AOD 隱藏） -->
+        <!-- 槽位 5：右側每日準備度進度條（5px 純黑鏤空細框，高綠 65+ / 中黃橘 30-64 / 低紅 <30） -->
         <ComplicationSlot x="362" y="173" width="24" height="108" slotId="5" displayName="slot_readiness"
             supportedTypes="RANGED_VALUE GOAL_PROGRESS EMPTY">
             <BoundingRoundBox x="0" y="0" width="24" height="108" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
 
             <Complication type="RANGED_VALUE">
-                <PartDraw x="9" y="6" width="5" height="96" alpha="255">
+                <Group name="s5_ranged_value" x="0" y="0" width="24" height="108" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartDraw x="9" y="6" width="5" height="96">
                     <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
                         <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
@@ -410,8 +580,7 @@
                         <Expression name="r_mid"><![CDATA[(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0) && ((([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) * 100.0 / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) >= 30)]]></Expression>
                     </Expressions>
                     <Compare expression="r_high">
-                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
                                 <Transform target="height" value="96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
@@ -422,8 +591,7 @@
                         </PartDraw>
                     </Compare>
                     <Compare expression="r_mid">
-                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
                                 <Transform target="height" value="96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
@@ -434,8 +602,7 @@
                         </PartDraw>
                     </Compare>
                     <Default>
-                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)) : 96)" />
                                 <Transform target="height" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1) : 0)" />
@@ -446,11 +613,13 @@
                         </PartDraw>
                     </Default>
                 </Condition>
+                            </Group>
             </Complication>
 
             <Complication type="GOAL_PROGRESS">
-                <PartDraw x="9" y="6" width="5" height="96" alpha="255">
+                <Group name="s5_goal_progress" x="0" y="0" width="24" height="108" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartDraw x="9" y="6" width="5" height="96">
                     <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
                         <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
@@ -461,8 +630,7 @@
                         <Expression name="g_mid"><![CDATA[([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0) && (([COMPLICATION.GOAL_PROGRESS_VALUE] * 100.0 / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]) >= 30)]]></Expression>
                     </Expressions>
                     <Compare expression="g_high">
-                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
                                 <Transform target="height" value="96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
@@ -473,8 +641,7 @@
                         </PartDraw>
                     </Compare>
                     <Compare expression="g_mid">
-                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
                                 <Transform target="height" value="96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
@@ -485,8 +652,7 @@
                         </PartDraw>
                     </Compare>
                     <Default>
-                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
-                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)) : 96)" />
                                 <Transform target="height" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1) : 0)" />
@@ -497,162 +663,258 @@
                         </PartDraw>
                     </Default>
                 </Condition>
+                            </Group>
             </Complication>
 
             <Complication type="EMPTY">
-                <PartDraw x="9" y="6" width="5" height="96" alpha="255">
+                <Group name="s5_empty" x="0" y="0" width="24" height="108" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartDraw x="9" y="6" width="5" height="96">
                     <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
                         <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
                 </PartDraw>
+                            </Group>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 下方左欄：即時心率 HR（AOD 隱藏） -->
-        <PartImage x="118" y="292" width="28" height="24" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Image resource="icon_hr" />
-        </PartImage>
-        <PartText x="86" y="318" width="92" height="24" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Text align="CENTER">
-                <Font family="quantico_bold" size="20" color="#F8FAFC">
-                    <Template><![CDATA[%s]]><Parameter expression="[HEART_RATE]" /></Template>
-                </Font>
-            </Text>
-        </PartText>
-        <PartText x="98" y="341" width="68" height="16" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Text align="CENTER">
-                <Font family="quantico_reg" size="11" color="#525C6B">HR</Font>
-            </Text>
-        </PartText>
-
-        <!-- 下方中欄：即時步數 STEPS（AOD 隱藏） -->
-        <PartImage x="211" y="292" width="28" height="24" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Image resource="icon_steps" />
-        </PartImage>
-        <PartText x="174" y="318" width="102" height="24" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Text align="CENTER">
-                <Font family="quantico_bold" size="20" color="#F8FAFC">
-                    <Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]" /></Template>
-                </Font>
-            </Text>
-        </PartText>
-        <PartText x="191" y="341" width="68" height="16" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Text align="CENTER">
-                <Font family="quantico_reg" size="11" color="#525C6B">STEPS</Font>
-            </Text>
-        </PartText>
-
-        <!-- 自訂槽位 6：下方右欄 KCAL（可綁 Fitbit 消耗卡路里，AOD 隱藏） -->
-        <ComplicationSlot x="272" y="288" width="96" height="70" slotId="6" displayName="slot_kcal"
+        <!-- 槽位 7：下方左欄 HR（綁定 Fitbit 心率即可點擊直達心率頁；未綁定時仍即時顯示原生心率） -->
+        <ComplicationSlot x="86" y="288" width="88" height="70" slotId="7" displayName="slot_hr"
             supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
-            <BoundingRoundBox x="0" y="0" width="96" height="70" outlinePadding="2.0" />
+            <BoundingRoundBox x="0" y="0" width="88" height="70" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <Complication type="SHORT_TEXT">
-                <PartImage x="32" y="4" width="28" height="24" alpha="255">
+                <Group name="s7_short_text" x="0" y="0" width="88" height="70" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Image resource="icon_kcal" />
-                </PartImage>
-                <PartText x="0" y="30" width="92" height="24" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER" ellipsis="TRUE">
-                        <Font family="quantico_bold" size="20" color="#F8FAFC">
-                            <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                        </Font>
-                    </Text>
-                </PartText>
-                <PartText x="12" y="53" width="68" height="16" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER">
-                        <Font family="quantico_reg" size="11" color="#525C6B">KCAL</Font>
-                    </Text>
-                </PartText>
+                    <PartImage x="30" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_hr" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="88" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="10" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">HR</Font>
+                        </Text>
+                    </PartText>
+                </Group>
             </Complication>
             <Complication type="RANGED_VALUE">
-                <PartImage x="32" y="4" width="28" height="24" alpha="255">
+                <Group name="s7_ranged_value" x="0" y="0" width="88" height="70" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Image resource="icon_kcal" />
-                </PartImage>
-                <PartText x="0" y="30" width="92" height="24" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER" ellipsis="TRUE">
-                        <Font family="quantico_bold" size="20" color="#F8FAFC">
-                            <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                        </Font>
-                    </Text>
-                </PartText>
-                <PartText x="12" y="53" width="68" height="16" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER">
-                        <Font family="quantico_reg" size="11" color="#525C6B">KCAL</Font>
-                    </Text>
-                </PartText>
+                    <PartImage x="30" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_hr" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="88" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="10" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">HR</Font>
+                        </Text>
+                    </PartText>
+                </Group>
             </Complication>
             <Complication type="EMPTY">
-                <PartImage x="32" y="4" width="28" height="24" alpha="255">
+                <Group name="s7_empty" x="0" y="0" width="88" height="70" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Image resource="icon_kcal" />
-                </PartImage>
-                <PartText x="0" y="30" width="92" height="24" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER">
-                        <Font family="quantico_bold" size="20" color="#64748B">--</Font>
-                    </Text>
-                </PartText>
-                <PartText x="12" y="53" width="68" height="16" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Text align="CENTER">
-                        <Font family="quantico_reg" size="11" color="#525C6B">KCAL</Font>
-                    </Text>
-                </PartText>
+                    <PartImage x="30" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_hr" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="88" height="24">
+                        <Text align="CENTER">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[HEART_RATE]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="10" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">HR</Font>
+                        </Text>
+                    </PartText>
+                </Group>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 底部電量進度條（3.5px 細長橫條，低於 20% 轉紅警示，AOD 隱藏） -->
-        <PartDraw x="145" y="366" width="160" height="4" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0" y="0" width="160" height="3.5" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                <Fill color="#262B34" />
-            </RoundRectangle>
-        </PartDraw>
-        <Condition>
-            <Expressions>
-                <Expression name="bat_low"><![CDATA[[BATTERY_PERCENT] < 20]]></Expression>
-            </Expressions>
-            <Compare expression="bat_low">
-                <PartDraw x="145" y="366" width="160" height="4" alpha="255">
+        <!-- 槽位 8：下方中欄 STEPS（預設系統步數／可綁 Fitbit 步數，點擊直達步數頁！） -->
+        <ComplicationSlot x="178" y="288" width="94" height="70" slotId="8" displayName="slot_steps"
+            supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS EMPTY">
+            <BoundingRoundBox x="0" y="0" width="94" height="70" outlinePadding="2.0" />
+            <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <Group name="s8_short_text" x="0" y="0" width="94" height="70" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="0" width="0" height="3.5" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Transform target="width" value="160 * clamp([BATTERY_PERCENT] / 100.0, 0, 1)" />
-                        <Fill color="#C44D4D" />
-                    </RoundRectangle>
-                </PartDraw>
-            </Compare>
-            <Default>
-                <PartDraw x="145" y="366" width="160" height="4" alpha="255">
+                    <PartImage x="33" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_steps" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="94" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="13" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">STEPS</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Group name="s8_ranged_value" x="0" y="0" width="94" height="70" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="0" width="0" height="3.5" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Transform target="width" value="160 * clamp([BATTERY_PERCENT] / 100.0, 0, 1)" />
-                        <Fill color="#CBD5E1" />
-                    </RoundRectangle>
-                </PartDraw>
-            </Default>
-        </Condition>
+                    <PartImage x="33" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_steps" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="94" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="13" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">STEPS</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+            <Complication type="GOAL_PROGRESS">
+                <Group name="s8_goal_progress" x="0" y="0" width="94" height="70" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartImage x="33" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_steps" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="94" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="13" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">STEPS</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+            <Complication type="EMPTY">
+                <Group name="s8_empty" x="0" y="0" width="94" height="70" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartImage x="33" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_steps" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="94" height="24">
+                        <Text align="CENTER">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="13" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">STEPS</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+        </ComplicationSlot>
 
-        <!-- 底部電量百分比文字（主畫面亮白，AOD 微暗保留） -->
-        <PartText x="185" y="375" width="80" height="22" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="125" />
-            <Text align="CENTER">
-                <Font family="quantico_reg" size="14" color="#E2E8F0">
-                    <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
-                </Font>
-            </Text>
-        </PartText>
+        <!-- 槽位 6：下方右欄 KCAL（可綁 Fitbit 消耗卡路里，點擊直達卡路里頁） -->
+        <ComplicationSlot x="276" y="288" width="88" height="70" slotId="6" displayName="slot_kcal"
+            supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS EMPTY">
+            <BoundingRoundBox x="0" y="0" width="88" height="70" outlinePadding="2.0" />
+            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <Complication type="SHORT_TEXT">
+                <Group name="s6_short_text" x="0" y="0" width="88" height="70" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartImage x="30" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_kcal" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="88" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="10" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">KCAL</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Group name="s6_ranged_value" x="0" y="0" width="88" height="70" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartImage x="30" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_kcal" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="88" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="10" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">KCAL</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+            <Complication type="GOAL_PROGRESS">
+                <Group name="s6_goal_progress" x="0" y="0" width="88" height="70" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartImage x="30" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_kcal" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="88" height="24">
+                        <Text align="CENTER" ellipsis="TRUE">
+                            <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="10" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">KCAL</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+            <Complication type="EMPTY">
+                <Group name="s6_empty" x="0" y="0" width="88" height="70" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartImage x="30" y="4" width="28" height="24" tintColor="[CONFIGURATION.theme.1]">
+                        <Image resource="icon_kcal" />
+                    </PartImage>
+                    <PartText x="0" y="30" width="88" height="24">
+                        <Text align="CENTER">
+                            <Font family="quantico_bold" size="20" color="#64748B">--</Font>
+                        </Text>
+                    </PartText>
+                    <PartText x="10" y="53" width="68" height="16">
+                        <Text align="CENTER">
+                            <Font family="quantico_reg" size="11" color="#525C6B">KCAL</Font>
+                        </Text>
+                    </PartText>
+                </Group>
+            </Complication>
+        </ComplicationSlot>
     </Scene>
 </WatchFace>
