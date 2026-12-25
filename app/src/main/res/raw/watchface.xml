@@ -335,279 +335,298 @@
         </PartText>
 
         <!-- =================================================================
-             3. 全部 8 個可點擊自訂 ComplicationSlot（WFF v2 上限 8 格）
+             3. 全部 7 個可點擊自訂 ComplicationSlot（左上整合為大天氣雙行顯示）
              ================================================================= -->
 
-        <!-- 槽位 1：左上主位（天氣溫度，支援 SHORT_TEXT / RANGED_VALUE） -->
-        <ComplicationSlot x="48" y="114" width="110" height="30" slotId="1" displayName="slot_weather_main"
-            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
-            <BoundingRoundBox x="0" y="0" width="110" height="30" outlinePadding="2.0" />
+        <!-- 槽位 1：左上大資訊區（綁 Google 天氣自動同時顯示 圖示＋目前溫度 ＋ 正下方 TITLE 高低溫！） -->
+        <ComplicationSlot x="46" y="114" width="112" height="58" slotId="1" displayName="slot_weather_main"
+            supportedTypes="SHORT_TEXT RANGED_VALUE LONG_TEXT EMPTY">
+            <BoundingRoundBox x="0" y="0" width="112" height="58" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <Complication type="SHORT_TEXT">
-                <Group name="s1_short_text" x="0" y="0" width="110" height="30" alpha="255">
+                <Group name="s1_short_text" x="0" y="0" width="112" height="58" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <Condition>
-                    <Expressions>
-                        <Expression name="s1_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                    </Expressions>
-                    <Compare expression="s1_icon">
-                        <PartImage x="14" y="5" width="20" height="20" tintColor="#E2E8F0">
-                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                        </PartImage>
-                        <PartText x="38" y="2" width="68" height="26">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="20" color="#F8FAFC">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                    <Default>
-                        <PartText x="4" y="2" width="102" height="26">
-                            <Text align="END" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="20" color="#F8FAFC">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Default>
-                </Condition>
-                            </Group>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1_icon">
+                            <PartImage x="14" y="5" width="20" height="20" tintColor="#E2E8F0">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="38" y="2" width="70" height="26">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartText x="4" y="2" width="104" height="26">
+                                <Text align="END" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1_title"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1_title">
+                            <PartText x="4" y="32" width="104" height="22">
+                                <Text align="END" ellipsis="TRUE">
+                                    <Font family="quantico_reg" size="14" color="#CBD5E1">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                    </Condition>
+                </Group>
             </Complication>
             <Complication type="RANGED_VALUE">
-                <Group name="s1_ranged_value" x="0" y="0" width="110" height="30" alpha="255">
+                <Group name="s1_ranged_value" x="0" y="0" width="112" height="58" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <Condition>
-                    <Expressions>
-                        <Expression name="s1r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                    </Expressions>
-                    <Compare expression="s1r_icon">
-                        <PartImage x="14" y="5" width="20" height="20" tintColor="#E2E8F0">
-                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                        </PartImage>
-                        <PartText x="38" y="2" width="68" height="26">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="20" color="#F8FAFC">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                    <Default>
-                        <PartText x="4" y="2" width="102" height="26">
-                            <Text align="END" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="20" color="#F8FAFC">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Default>
-                </Condition>
-                            </Group>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1r_icon">
+                            <PartImage x="14" y="5" width="20" height="20" tintColor="#E2E8F0">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="38" y="2" width="70" height="26">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartText x="4" y="2" width="104" height="26">
+                                <Text align="END" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="20" color="#F8FAFC">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1r_title"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1r_title">
+                            <PartText x="4" y="32" width="104" height="22">
+                                <Text align="END" ellipsis="TRUE">
+                                    <Font family="quantico_reg" size="14" color="#CBD5E1">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                    </Condition>
+                </Group>
             </Complication>
-        </ComplicationSlot>
-
-        <!-- 槽位 2：左上副位（保留空白=自動顯示 WFF v2 原生今日高低溫；綁定降雨機率等則放大加粗顯示！） -->
-        <ComplicationSlot x="46" y="145" width="112" height="27" slotId="2" displayName="slot_weather_sub"
-            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
-            <BoundingRoundBox x="0" y="0" width="112" height="27" outlinePadding="2.0" />
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
-            <Complication type="SHORT_TEXT">
-                <Group name="s2_short_text" x="0" y="0" width="112" height="27" alpha="255">
+            <Complication type="LONG_TEXT">
+                <Group name="s1_long_text" x="0" y="0" width="112" height="58" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <Condition>
-                    <Expressions>
-                        <Expression name="s2_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                    </Expressions>
-                    <Compare expression="s2_icon">
-                        <PartImage x="18" y="4" width="18" height="18" tintColor="#38BDF8">
-                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                        </PartImage>
-                        <PartText x="40" y="1" width="68" height="24">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="17" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                    <Default>
-                        <PartText x="4" y="1" width="104" height="24">
-                            <Text align="END" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="17" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Default>
-                </Condition>
-                            </Group>
-            </Complication>
-            <Complication type="RANGED_VALUE">
-                <Group name="s2_ranged_value" x="0" y="0" width="112" height="27" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                <Condition>
-                    <Expressions>
-                        <Expression name="s2r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                    </Expressions>
-                    <Compare expression="s2r_icon">
-                        <PartImage x="18" y="4" width="18" height="18" tintColor="#38BDF8">
-                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                        </PartImage>
-                        <PartText x="40" y="1" width="68" height="24">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="17" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                    <Default>
-                        <PartText x="4" y="1" width="104" height="24">
-                            <Text align="END" ellipsis="TRUE">
-                                <Font family="quantico_bold" size="17" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Default>
-                </Condition>
-                            </Group>
-            </Complication>
-            <Complication type="EMPTY">
-                <Group name="s2_empty" x="0" y="0" width="112" height="27" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                <!-- 未綁定時自動顯示 Wear OS 5 原生今日最低／最高溫（如 19°/29°） -->
-                <Condition>
-                    <Expressions>
-                        <Expression name="has_hilo"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
-                    </Expressions>
-                    <Compare expression="has_hilo">
-                        <PartText x="4" y="3" width="104" height="22">
-                            <Text align="END" ellipsis="TRUE">
-                                <Font family="quantico_reg" size="14" color="#CBD5E1">
-                                    <Template><![CDATA[%d°/%d°]]>
-                                        <Parameter expression="[WEATHER.DAY_TEMPERATURE_LOW]" />
-                                        <Parameter expression="[WEATHER.DAY_TEMPERATURE_HIGH]" />
-                                    </Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                </Condition>
-                            </Group>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1l_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1l_icon">
+                            <PartImage x="14" y="5" width="20" height="20" tintColor="#E2E8F0">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="38" y="2" width="70" height="26">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="18" color="#F8FAFC">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartText x="4" y="2" width="104" height="26">
+                                <Text align="END" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="18" color="#F8FAFC">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1l_title"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1l_title">
+                            <PartText x="4" y="32" width="104" height="22">
+                                <Text align="END" ellipsis="TRUE">
+                                    <Font family="quantico_reg" size="14" color="#CBD5E1">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                    </Condition>
+                </Group>
             </Complication>
         </ComplicationSlot>
 
         <!-- 槽位 3：右上主位（預設日出日落，支援 SHORT_TEXT / RANGED_VALUE） -->
-        <ComplicationSlot x="294" y="120" width="104" height="24" slotId="3" displayName="slot_sunrise"
+        <ComplicationSlot x="294" y="118" width="108" height="25" slotId="3" displayName="slot_sunrise"
             supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
-            <BoundingRoundBox x="0" y="0" width="104" height="24" outlinePadding="2.0" />
+            <BoundingRoundBox x="0" y="0" width="108" height="25" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT" />
             <Complication type="SHORT_TEXT">
-                <Group name="s3_short_text" x="0" y="0" width="104" height="24" alpha="255">
+                <Group name="s3_short_text" x="0" y="0" width="108" height="25" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <Condition>
-                    <Expressions>
-                        <Expression name="s3_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                    </Expressions>
-                    <Compare expression="s3_icon">
-                        <PartImage x="2" y="4" width="16" height="16" tintColor="#38BDF8">
-                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                        </PartImage>
-                        <PartText x="22" y="1" width="80" height="22">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_reg" size="14" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                    <Default>
-                        <PartImage x="0" y="3" width="20" height="18">
-                            <Image resource="icon_sunrise" />
-                        </PartImage>
-                        <PartText x="22" y="1" width="80" height="22">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_reg" size="14" color="#F1F5F9">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Default>
-                </Condition>
-                            </Group>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s3_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s3_icon">
+                            <PartImage x="2" y="4" width="17" height="17" tintColor="#38BDF8">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="23" y="1" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_reg" size="14" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartImage x="0" y="3" width="20" height="18">
+                                <Image resource="icon_sunrise" />
+                            </PartImage>
+                            <PartText x="23" y="1" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_reg" size="14" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                </Group>
             </Complication>
             <Complication type="RANGED_VALUE">
-                <Group name="s3_ranged_value" x="0" y="0" width="104" height="24" alpha="255">
+                <Group name="s3_ranged_value" x="0" y="0" width="108" height="25" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <PartImage x="0" y="3" width="20" height="18">
-                    <Image resource="icon_sunrise" />
-                </PartImage>
-                <PartText x="22" y="1" width="80" height="22">
-                    <Text align="START" ellipsis="TRUE">
-                        <Font family="quantico_reg" size="14" color="#F1F5F9">
-                            <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                        </Font>
-                    </Text>
-                </PartText>
-                            </Group>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s3r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s3r_icon">
+                            <PartImage x="2" y="4" width="17" height="17" tintColor="#38BDF8">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="23" y="1" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_reg" size="14" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartImage x="0" y="3" width="20" height="18">
+                                <Image resource="icon_sunrise" />
+                            </PartImage>
+                            <PartText x="23" y="1" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_reg" size="14" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                </Group>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 槽位 4：右上副位（預設世界時鐘／可自訂鬧鐘、行程、紫外線等） -->
-        <ComplicationSlot x="294" y="145" width="104" height="24" slotId="4" displayName="slot_right_sub"
+        <!-- 槽位 4：右上副位（適合綁「降雨機率」放大清晰顯示，或世界時鐘／鬧鐘／紫外線） -->
+        <ComplicationSlot x="294" y="145" width="108" height="27" slotId="4" displayName="slot_right_sub"
             supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
-            <BoundingRoundBox x="0" y="0" width="104" height="24" outlinePadding="2.0" />
+            <BoundingRoundBox x="0" y="0" width="108" height="27" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="WORLD_CLOCK" defaultSystemProviderType="SHORT_TEXT" />
             <Complication type="SHORT_TEXT">
-                <Group name="s4_short_text" x="0" y="0" width="104" height="24" alpha="255">
+                <Group name="s4_short_text" x="0" y="0" width="108" height="27" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <Condition>
-                    <Expressions>
-                        <Expression name="s4_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                    </Expressions>
-                    <Compare expression="s4_icon">
-                        <PartImage x="2" y="4" width="16" height="16" tintColor="#60A5FA">
-                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                        </PartImage>
-                        <PartText x="22" y="1" width="80" height="22">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_reg" size="14" color="#CBD5E1">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Compare>
-                    <Default>
-                        <PartImage x="0" y="3" width="20" height="18">
-                            <Image resource="icon_sunset" />
-                        </PartImage>
-                        <PartText x="22" y="1" width="80" height="22">
-                            <Text align="START" ellipsis="TRUE">
-                                <Font family="quantico_reg" size="14" color="#CBD5E1">
-                                    <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                </Font>
-                            </Text>
-                        </PartText>
-                    </Default>
-                </Condition>
-                            </Group>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s4_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s4_icon">
+                            <PartImage x="2" y="4" width="18" height="18" tintColor="#38BDF8">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="23" y="2" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="16" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartImage x="0" y="4" width="20" height="18">
+                                <Image resource="icon_sunset" />
+                            </PartImage>
+                            <PartText x="23" y="2" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="16" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                </Group>
             </Complication>
             <Complication type="RANGED_VALUE">
-                <Group name="s4_ranged_value" x="0" y="0" width="104" height="24" alpha="255">
+                <Group name="s4_ranged_value" x="0" y="0" width="108" height="27" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <PartImage x="0" y="3" width="20" height="18">
-                    <Image resource="icon_sunset" />
-                </PartImage>
-                <PartText x="22" y="1" width="80" height="22">
-                    <Text align="START" ellipsis="TRUE">
-                        <Font family="quantico_reg" size="14" color="#CBD5E1">
-                            <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                        </Font>
-                    </Text>
-                </PartText>
-                            </Group>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s4r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        </Expressions>
+                        <Compare expression="s4r_icon">
+                            <PartImage x="2" y="4" width="18" height="18" tintColor="#38BDF8">
+                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                            </PartImage>
+                            <PartText x="23" y="2" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="16" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartImage x="0" y="4" width="20" height="18">
+                                <Image resource="icon_sunset" />
+                            </PartImage>
+                            <PartText x="23" y="2" width="83" height="23">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="16" color="#F1F5F9">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                </Group>
             </Complication>
         </ComplicationSlot>
 
