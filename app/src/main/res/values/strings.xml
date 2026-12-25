@@ -20,4 +20,6 @@
     <string name="theme_crimson">熾焰紅黑</string>
     <string name="theme_stealth">鈦金極簡銀</string>
     <string name="theme_cyber">賽博紫電</string>
+    <!-- 省電開關 -->
+    <string name="opt_show_seconds">顯示即時秒數（關閉更省電）</string>
 </resources>

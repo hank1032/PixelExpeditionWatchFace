@@ -14,6 +14,8 @@
             <ColorOption id="stealth"  displayName="theme_stealth"  colors="#FFCBD5E1 #FFE2E8F0 #FFFFFFFF #FF94A3B8 #FFE2E8F0" />
             <ColorOption id="cyber"    displayName="theme_cyber"    colors="#FFA855F7 #FF38BDF8 #FFF5F3FF #FF9B8FB5 #FFC084FC" />
         </ColorConfiguration>
+        <!-- 預設關閉即時秒數以避免每秒 1Hz 重繪（需要時可在手錶自訂一鍵開啟） -->
+        <BooleanConfiguration id="show_seconds" displayName="opt_show_seconds" defaultValue="FALSE" />
     </UserConfigurations>
 
     <BitmapFonts>
@@ -49,9 +51,9 @@
                 <Image resource="world_map" />
             </PartImage>
 
-            <!-- 隨 UTC 時間經度即時移動的太陽黃點 -->
+            <!-- 隨太陽經度移動的暖金太陽點（改用 HOUR_0_23 + MINUTE 每分鐘更新，徹底移除毫秒級 UTC_TIMESTAMP 60FPS 耗電！） -->
             <PartImage x="216" y="69" width="18" height="18" alpha="255">
-                <Transform target="x" value="116 + 200 * (1.0 - ((([UTC_TIMESTAMP] / 1000.0) % 86400) / 86400.0))" />
+                <Transform target="x" value="116 + 200 * (1.0 - (((([HOUR_0_23] + ([MINUTE] / 60.0) - 8.0) + 24.0) % 24.0) / 24.0))" />
                 <Image resource="sun_dot" />
             </PartImage>
 
@@ -61,61 +63,110 @@
                 <Image resource="icon_bell" />
             </PartImage>
 
-            <!-- 繁體中文星期（週日～週六） -->
-            <Condition>
-                <Expressions>
-                    <Expression name="d_sun"><![CDATA[[DAY_OF_WEEK] == 1]]></Expression>
-                    <Expression name="d_mon"><![CDATA[[DAY_OF_WEEK] == 2]]></Expression>
-                    <Expression name="d_tue"><![CDATA[[DAY_OF_WEEK] == 3]]></Expression>
-                    <Expression name="d_wed"><![CDATA[[DAY_OF_WEEK] == 4]]></Expression>
-                    <Expression name="d_thu"><![CDATA[[DAY_OF_WEEK] == 5]]></Expression>
-                    <Expression name="d_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
-                </Expressions>
-                <Compare expression="d_sun">
-                    <PartText x="172" y="131" width="52" height="22">
-                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週日</Font></Text>
+            <!-- 繁體中文星期 ＋ 可選即時秒數（預設關閉秒數讓繁中星期置中，完全免除每秒 1Hz 重繪省電） -->
+            <BooleanConfiguration id="show_seconds">
+                <BooleanOption id="TRUE">
+                    <Condition>
+                        <Expressions>
+                            <Expression name="d_sun"><![CDATA[[DAY_OF_WEEK] == 1]]></Expression>
+                            <Expression name="d_mon"><![CDATA[[DAY_OF_WEEK] == 2]]></Expression>
+                            <Expression name="d_tue"><![CDATA[[DAY_OF_WEEK] == 3]]></Expression>
+                            <Expression name="d_wed"><![CDATA[[DAY_OF_WEEK] == 4]]></Expression>
+                            <Expression name="d_thu"><![CDATA[[DAY_OF_WEEK] == 5]]></Expression>
+                            <Expression name="d_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
+                        </Expressions>
+                        <Compare expression="d_sun">
+                            <PartText x="172" y="131" width="52" height="22">
+                                <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週日</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="d_mon">
+                            <PartText x="172" y="131" width="52" height="22">
+                                <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週一</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="d_tue">
+                            <PartText x="172" y="131" width="52" height="22">
+                                <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週二</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="d_wed">
+                            <PartText x="172" y="131" width="52" height="22">
+                                <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週三</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="d_thu">
+                            <PartText x="172" y="131" width="52" height="22">
+                                <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週四</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="d_fri">
+                            <PartText x="172" y="131" width="52" height="22">
+                                <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週五</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartText x="172" y="131" width="52" height="22">
+                                <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週六</Font></Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                    <PartText x="232" y="131" width="44" height="22">
+                        <Text align="START">
+                            <Font family="quantico_reg" size="15" color="#E2E8F0">
+                                <Template><![CDATA[%s]]><Parameter expression="[SECOND_Z]" /></Template>
+                            </Font>
+                        </Text>
                     </PartText>
-                </Compare>
-                <Compare expression="d_mon">
-                    <PartText x="172" y="131" width="52" height="22">
-                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週一</Font></Text>
-                    </PartText>
-                </Compare>
-                <Compare expression="d_tue">
-                    <PartText x="172" y="131" width="52" height="22">
-                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週二</Font></Text>
-                    </PartText>
-                </Compare>
-                <Compare expression="d_wed">
-                    <PartText x="172" y="131" width="52" height="22">
-                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週三</Font></Text>
-                    </PartText>
-                </Compare>
-                <Compare expression="d_thu">
-                    <PartText x="172" y="131" width="52" height="22">
-                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週四</Font></Text>
-                    </PartText>
-                </Compare>
-                <Compare expression="d_fri">
-                    <PartText x="172" y="131" width="52" height="22">
-                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週五</Font></Text>
-                    </PartText>
-                </Compare>
-                <Default>
-                    <PartText x="172" y="131" width="52" height="22">
-                        <Text align="END"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週六</Font></Text>
-                    </PartText>
-                </Default>
-            </Condition>
-
-            <!-- 即時秒數（00～59） -->
-            <PartText x="232" y="131" width="44" height="22">
-                <Text align="START">
-                    <Font family="quantico_reg" size="15" color="#E2E8F0">
-                        <Template><![CDATA[%s]]><Parameter expression="[SECOND_Z]" /></Template>
-                    </Font>
-                </Text>
-            </PartText>
+                </BooleanOption>
+                <BooleanOption id="FALSE">
+                    <Condition>
+                        <Expressions>
+                            <Expression name="dc_sun"><![CDATA[[DAY_OF_WEEK] == 1]]></Expression>
+                            <Expression name="dc_mon"><![CDATA[[DAY_OF_WEEK] == 2]]></Expression>
+                            <Expression name="dc_tue"><![CDATA[[DAY_OF_WEEK] == 3]]></Expression>
+                            <Expression name="dc_wed"><![CDATA[[DAY_OF_WEEK] == 4]]></Expression>
+                            <Expression name="dc_thu"><![CDATA[[DAY_OF_WEEK] == 5]]></Expression>
+                            <Expression name="dc_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
+                        </Expressions>
+                        <Compare expression="dc_sun">
+                            <PartText x="155" y="131" width="140" height="22">
+                                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週日</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="dc_mon">
+                            <PartText x="155" y="131" width="140" height="22">
+                                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週一</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="dc_tue">
+                            <PartText x="155" y="131" width="140" height="22">
+                                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週二</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="dc_wed">
+                            <PartText x="155" y="131" width="140" height="22">
+                                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週三</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="dc_thu">
+                            <PartText x="155" y="131" width="140" height="22">
+                                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週四</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="dc_fri">
+                            <PartText x="155" y="131" width="140" height="22">
+                                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週五</Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartText x="155" y="131" width="140" height="22">
+                                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" weight="MEDIUM" color="#E2E8F0">週六</Font></Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
+                </BooleanOption>
+            </BooleanConfiguration>
 
             <!-- 英文星期縮寫（SUN～SAT，隨主題強調色變色） -->
             <Condition>
@@ -242,9 +293,9 @@
         <!-- =================================================================
              2. 常亮核心層（單一 DigitalClock + 單一冒號 + 日期 + 避開底部的 AOD 電量）
              ================================================================= -->
-        <!-- 中上日期 YYYY-MM-DD（平滑降暗進入 AOD） -->
+        <!-- 中上日期 YYYY-MM-DD（平滑降暗至 95 進入低耗電 AOD） -->
         <PartText x="155" y="111" width="140" height="22" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="135" />
+            <Variant mode="AMBIENT" target="alpha" value="95" />
             <Text align="CENTER">
                 <Font family="quantico_reg" size="15" color="#F1F5F9">
                     <Template><![CDATA[%s-%s-%s]]>
@@ -256,9 +307,9 @@
             </Text>
         </PartText>
 
-        <!-- 單一中央超大 7 段數位時間（主畫面 255 → AOD 150 平滑淡變，零重複重繪卡頓） -->
+        <!-- 單一中央超大 7 段數位時間（主畫面 255 → AOD 105 低耗電平滑淡變，約再降 30% OLED 功耗） -->
         <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Variant mode="AMBIENT" target="alpha" value="105" />
             <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
                 <BitmapFont family="seg7" size="102" />
             </TimeText>
@@ -267,15 +318,15 @@
             </TimeText>
         </DigitalClock>
 
-        <!-- 單一中央冒號（平滑隨主題變色與 AOD 淡變，不搶幀不卡頓） -->
+        <!-- 單一中央冒號（平滑隨主題變色與 AOD 淡變至 105） -->
         <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-            <Variant mode="AMBIENT" target="alpha" value="150" />
+            <Variant mode="AMBIENT" target="alpha" value="105" />
             <Image resource="seg7_colon" />
         </PartImage>
 
-        <!-- AOD 專屬電量顯示（移至時間正下方 y=294，完全避開 6 點鐘系統相機／活動圖示！） -->
+        <!-- AOD 專屬電量顯示（y=294，低亮度 95 省電且避開底部系統圖示） -->
         <PartText x="185" y="294" width="80" height="22" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="130" />
+            <Variant mode="AMBIENT" target="alpha" value="95" />
             <Text align="CENTER">
                 <Font family="quantico_reg" size="14" color="#CBD5E1">
                     <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
@@ -731,9 +782,7 @@
                     </PartImage>
                     <PartText x="0" y="30" width="88" height="24">
                         <Text align="CENTER">
-                            <Font family="quantico_bold" size="20" color="#F8FAFC">
-                                <Template><![CDATA[%s]]><Parameter expression="[HEART_RATE]" /></Template>
-                            </Font>
+                            <Font family="quantico_bold" size="20" color="#64748B">--</Font>
                         </Text>
                     </PartText>
                     <PartText x="10" y="53" width="68" height="16">
@@ -818,9 +867,7 @@
                     </PartImage>
                     <PartText x="0" y="30" width="94" height="24">
                         <Text align="CENTER">
-                            <Font family="quantico_bold" size="20" color="#F8FAFC">
-                                <Template><![CDATA[%s]]><Parameter expression="[STEP_COUNT]" /></Template>
-                            </Font>
+                            <Font family="quantico_bold" size="20" color="#64748B">--</Font>
                         </Text>
                     </PartText>
                     <PartText x="13" y="53" width="68" height="16">
