@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">遠征 Pixel</string>
+    <string name="slot_weather_main">左上天氣</string>
+    <string name="slot_weather_sub">左上副資訊</string>
+    <string name="slot_sunrise">右上日出日落</string>
+    <string name="slot_right_sub">右上副資訊</string>
+    <string name="slot_readiness">右側準備度條</string>
+    <string name="slot_kcal">右下卡路里</string>
+</resources>
