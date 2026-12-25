@@ -26,16 +26,16 @@
             <Image resource="dial_bezel" />
         </PartImage>
 
-        <!-- 上方琥珀金點陣世界地圖（AOD 隱藏） -->
-        <PartImage x="97" y="28" width="256" height="86" alpha="255">
+        <!-- 上方琥珀金點陣世界地圖（完整不切北半球，AOD 隱藏） -->
+        <PartImage x="116" y="37" width="218" height="72" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Image resource="world_map" />
         </PartImage>
 
-        <!-- 隨 UTC 時間經度即時移動的太陽黃點（AOD 隱藏） -->
-        <PartImage x="216" y="67" width="18" height="18" alpha="255">
+        <!-- 隨 UTC 時間經度即時移動的太陽黃點（歐非大陸上空，AOD 隱藏） -->
+        <PartImage x="216" y="69" width="18" height="18" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Transform target="x" value="97 + 238 * (1.0 - ((([UTC_TIMESTAMP] / 1000.0) % 86400) / 86400.0))" />
+            <Transform target="x" value="116 + 200 * (1.0 - ((([UTC_TIMESTAMP] / 1000.0) % 86400) / 86400.0))" />
             <Image resource="sun_dot" />
         </PartImage>
 
@@ -258,7 +258,11 @@
                         </PartText>
                     </Compare>
                     <Default>
-                        <PartText x="2" y="1" width="98" height="22" alpha="255">
+                        <PartImage x="0" y="3" width="20" height="18" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                            <Image resource="icon_sunrise" />
+                        </PartImage>
+                        <PartText x="22" y="1" width="80" height="22" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
                             <Text align="START" ellipsis="TRUE">
                                 <Font family="quantico_reg" size="14" color="#F1F5F9">
@@ -296,7 +300,11 @@
                         </PartText>
                     </Compare>
                     <Default>
-                        <PartText x="2" y="1" width="98" height="22" alpha="255">
+                        <PartImage x="0" y="3" width="20" height="18" alpha="255">
+                            <Variant mode="AMBIENT" target="alpha" value="0" />
+                            <Image resource="icon_sunset" />
+                        </PartImage>
+                        <PartText x="22" y="1" width="80" height="22" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
                             <Text align="START" ellipsis="TRUE">
                                 <Font family="quantico_reg" size="14" color="#CBD5E1">
@@ -309,11 +317,11 @@
             </Complication>
         </ComplicationSlot>
 
-        <!-- 左側極細直條：今日步數目標達成率（冷白，達標 100% 轉亮綠，AOD 隱藏） -->
-        <PartDraw x="76" y="179" width="3" height="96" alpha="255">
+        <!-- 左側直條：今日步數目標達成率（5px 對稱括號條，未滿處純黑鏤空細框，橘白漸層，AOD 隱藏） -->
+        <PartDraw x="74" y="179" width="5" height="96" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <RoundRectangle x="0" y="0" width="3" height="96" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                <Fill color="#444C58" />
+            <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                <Stroke color="#2B323E" thickness="1" />
             </RoundRectangle>
         </PartDraw>
         <Condition>
@@ -321,20 +329,24 @@
                 <Expression name="stepGoalDone"><![CDATA[[STEP_PERCENT] >= 100]]></Expression>
             </Expressions>
             <Compare expression="stepGoalDone">
-                <PartDraw x="76" y="179" width="3" height="96" alpha="255">
+                <PartDraw x="74" y="179" width="5" height="96" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="0" width="3" height="96" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Fill color="#4FA883" />
+                    <RoundRectangle x="0" y="0" width="5" height="96" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                        <Fill color="#FFF8FAFC">
+                            <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
+                        </Fill>
                     </RoundRectangle>
                 </PartDraw>
             </Compare>
             <Default>
-                <PartDraw x="76" y="179" width="3" height="96" alpha="255">
+                <PartDraw x="74" y="179" width="5" height="96" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="96" width="3" height="0" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                    <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                         <Transform target="y" value="96 * (1.0 - clamp([STEP_PERCENT] / 100.0, 0, 1))" />
                         <Transform target="height" value="96 * clamp([STEP_PERCENT] / 100.0, 0, 1)" />
-                        <Fill color="#D8E4F0" />
+                        <Fill color="#FFF8FAFC">
+                            <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
+                        </Fill>
                     </RoundRectangle>
                 </PartDraw>
             </Default>
@@ -386,10 +398,10 @@
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
 
             <Complication type="RANGED_VALUE">
-                <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="0" width="3" height="96" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Fill color="#444C58" />
+                    <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                        <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
                 </PartDraw>
                 <Condition>
@@ -398,32 +410,38 @@
                         <Expression name="r_mid"><![CDATA[(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0) && ((([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) * 100.0 / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) >= 30)]]></Expression>
                     </Expressions>
                     <Compare expression="r_high">
-                        <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <RoundRectangle x="0" y="96" width="3" height="0" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
                                 <Transform target="height" value="96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
-                                <Fill color="#4FA883" />
+                                <Fill color="#FFF8FAFC">
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FF86EFAC #FF22C55E" positions="0.0 0.52 1.0" />
+                                </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Compare expression="r_mid">
-                        <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <RoundRectangle x="0" y="96" width="3" height="0" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
                                 <Transform target="height" value="96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
-                                <Fill color="#C98A3A" />
+                                <Fill color="#FFFFFBEB">
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFFBEB #FFFCD34D #FFF59E0B" positions="0.0 0.52 1.0" />
+                                </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Default>
-                        <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <RoundRectangle x="0" y="96" width="3" height="0" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)) : 96)" />
                                 <Transform target="height" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1) : 0)" />
-                                <Fill color="#C44D4D" />
+                                <Fill color="#FFFFF1F2">
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFF1F2 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
+                                </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Default>
@@ -431,10 +449,10 @@
             </Complication>
 
             <Complication type="GOAL_PROGRESS">
-                <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="0" width="3" height="96" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Fill color="#444C58" />
+                    <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                        <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
                 </PartDraw>
                 <Condition>
@@ -443,32 +461,38 @@
                         <Expression name="g_mid"><![CDATA[([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0) && (([COMPLICATION.GOAL_PROGRESS_VALUE] * 100.0 / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]) >= 30)]]></Expression>
                     </Expressions>
                     <Compare expression="g_high">
-                        <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <RoundRectangle x="0" y="96" width="3" height="0" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
                                 <Transform target="height" value="96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
-                                <Fill color="#4FA883" />
+                                <Fill color="#FFF8FAFC">
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFF8FAFC #FF86EFAC #FF22C55E" positions="0.0 0.52 1.0" />
+                                </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Compare expression="g_mid">
-                        <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <RoundRectangle x="0" y="96" width="3" height="0" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
                                 <Transform target="height" value="96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
-                                <Fill color="#C98A3A" />
+                                <Fill color="#FFFFFBEB">
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFFBEB #FFFCD34D #FFF59E0B" positions="0.0 0.52 1.0" />
+                                </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Default>
-                        <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                        <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                             <Variant mode="AMBIENT" target="alpha" value="0" />
-                            <RoundRectangle x="0" y="96" width="3" height="0" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
                                 <Transform target="y" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)) : 96)" />
                                 <Transform target="height" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1) : 0)" />
-                                <Fill color="#C44D4D" />
+                                <Fill color="#FFFFF1F2">
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFF1F2 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
+                                </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Default>
@@ -476,10 +500,10 @@
             </Complication>
 
             <Complication type="EMPTY">
-                <PartDraw x="9" y="6" width="3" height="96" alpha="255">
+                <PartDraw x="9" y="6" width="5" height="96" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <RoundRectangle x="0" y="0" width="3" height="96" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Fill color="#444C58" />
+                    <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                        <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
                 </PartDraw>
             </Complication>
