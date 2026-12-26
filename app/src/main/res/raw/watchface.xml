@@ -34,17 +34,17 @@
 
     <BitmapFonts>
         <BitmapFont name="seg7">
-            <Character name="0" resource="seg7_0" width="64" height="102" />
-            <Character name="1" resource="seg7_1" width="64" height="102" />
-            <Character name="2" resource="seg7_2" width="64" height="102" />
-            <Character name="3" resource="seg7_3" width="64" height="102" />
-            <Character name="4" resource="seg7_4" width="64" height="102" />
-            <Character name="5" resource="seg7_5" width="64" height="102" />
-            <Character name="6" resource="seg7_6" width="64" height="102" />
-            <Character name="7" resource="seg7_7" width="64" height="102" />
-            <Character name="8" resource="seg7_8" width="64" height="102" />
-            <Character name="9" resource="seg7_9" width="64" height="102" />
-            <Character name=":" resource="seg7_colon" width="26" height="102" />
+            <Character name="0" resource="seg7_0" width="76" height="112" />
+            <Character name="1" resource="seg7_1" width="76" height="112" />
+            <Character name="2" resource="seg7_2" width="76" height="112" />
+            <Character name="3" resource="seg7_3" width="76" height="112" />
+            <Character name="4" resource="seg7_4" width="76" height="112" />
+            <Character name="5" resource="seg7_5" width="76" height="112" />
+            <Character name="6" resource="seg7_6" width="76" height="112" />
+            <Character name="7" resource="seg7_7" width="76" height="112" />
+            <Character name="8" resource="seg7_8" width="76" height="112" />
+            <Character name="9" resource="seg7_9" width="76" height="112" />
+            <Character name=":" resource="seg7_colon" width="30" height="112" />
         </BitmapFont>
     </BitmapFonts>
 
@@ -60,8 +60,8 @@
                 <Image resource="dial_bezel" />
             </PartImage>
 
-            <!-- 上方放大版點陣世界地圖（244x80 @ 103,27，面積加大 25%，隨主題變色） -->
-            <PartImage x="103" y="27" width="244" height="80" alpha="255" tintColor="[CONFIGURATION.theme.0]">
+            <!-- 上方超大點陣世界地圖（274x90 @ 88,24，滿版氣勢、零切邊、隨主題變色） -->
+            <PartImage x="88" y="24" width="274" height="90" alpha="255" tintColor="[CONFIGURATION.theme.0]">
                 <Image resource="world_map" />
             </PartImage>
 
@@ -92,48 +92,48 @@
                     <Expression name="nh21"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 21]]></Expression>
                     <Expression name="nh22"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 22]]></Expression>
                 </Expressions>
-                <Compare expression="nh00"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_00" /></PartImage></Compare>
-                <Compare expression="nh01"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_01" /></PartImage></Compare>
-                <Compare expression="nh02"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_02" /></PartImage></Compare>
-                <Compare expression="nh03"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_03" /></PartImage></Compare>
-                <Compare expression="nh04"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_04" /></PartImage></Compare>
-                <Compare expression="nh05"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_05" /></PartImage></Compare>
-                <Compare expression="nh06"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_06" /></PartImage></Compare>
-                <Compare expression="nh07"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_07" /></PartImage></Compare>
-                <Compare expression="nh08"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_08" /></PartImage></Compare>
-                <Compare expression="nh09"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_09" /></PartImage></Compare>
-                <Compare expression="nh10"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_10" /></PartImage></Compare>
-                <Compare expression="nh11"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_11" /></PartImage></Compare>
-                <Compare expression="nh12"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_12" /></PartImage></Compare>
-                <Compare expression="nh13"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_13" /></PartImage></Compare>
-                <Compare expression="nh14"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_14" /></PartImage></Compare>
-                <Compare expression="nh15"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_15" /></PartImage></Compare>
-                <Compare expression="nh16"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_16" /></PartImage></Compare>
-                <Compare expression="nh17"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_17" /></PartImage></Compare>
-                <Compare expression="nh18"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_18" /></PartImage></Compare>
-                <Compare expression="nh19"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_19" /></PartImage></Compare>
-                <Compare expression="nh20"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_20" /></PartImage></Compare>
-                <Compare expression="nh21"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_21" /></PartImage></Compare>
-                <Compare expression="nh22"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_22" /></PartImage></Compare>
-                <Default><PartImage x="103" y="27" width="244" height="80"><Image resource="night_23" /></PartImage></Default>
+                <Compare expression="nh00"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_00" /></PartImage></Compare>
+                <Compare expression="nh01"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_01" /></PartImage></Compare>
+                <Compare expression="nh02"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_02" /></PartImage></Compare>
+                <Compare expression="nh03"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_03" /></PartImage></Compare>
+                <Compare expression="nh04"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_04" /></PartImage></Compare>
+                <Compare expression="nh05"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_05" /></PartImage></Compare>
+                <Compare expression="nh06"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_06" /></PartImage></Compare>
+                <Compare expression="nh07"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_07" /></PartImage></Compare>
+                <Compare expression="nh08"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_08" /></PartImage></Compare>
+                <Compare expression="nh09"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_09" /></PartImage></Compare>
+                <Compare expression="nh10"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_10" /></PartImage></Compare>
+                <Compare expression="nh11"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_11" /></PartImage></Compare>
+                <Compare expression="nh12"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_12" /></PartImage></Compare>
+                <Compare expression="nh13"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_13" /></PartImage></Compare>
+                <Compare expression="nh14"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_14" /></PartImage></Compare>
+                <Compare expression="nh15"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_15" /></PartImage></Compare>
+                <Compare expression="nh16"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_16" /></PartImage></Compare>
+                <Compare expression="nh17"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_17" /></PartImage></Compare>
+                <Compare expression="nh18"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_18" /></PartImage></Compare>
+                <Compare expression="nh19"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_19" /></PartImage></Compare>
+                <Compare expression="nh20"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_20" /></PartImage></Compare>
+                <Compare expression="nh21"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_21" /></PartImage></Compare>
+                <Compare expression="nh22"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_22" /></PartImage></Compare>
+                <Default><PartImage x="88" y="24" width="274" height="90"><Image resource="night_23" /></PartImage></Default>
             </Condition>
 
-            <!-- 隨太陽經度移動的暖金太陽點（自動跟隨全球時區；每 15 分鐘步進一次省去每分鐘無感重繪） -->
-            <PartImage x="216" y="60" width="18" height="18" alpha="255">
-                <Transform target="x" value="100 + 232 * (1.0 - (((([HOUR_0_23] + (floor([MINUTE] / 15) * 0.25) - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) / 24.0))" />
+            <!-- 隨太陽經度移動的暖金太陽點（自動跟隨全球時區對應 274x90 地圖；每 15 分鐘步進一次） -->
+            <PartImage x="216" y="61" width="18" height="18" alpha="255">
+                <Transform target="x" value="86 + 260 * (1.0 - (((([HOUR_0_23] + (floor([MINUTE] / 15) * 0.25) - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) / 24.0))" />
                 <Image resource="sun_dot" />
             </PartImage>
 
-            <!-- 所在地低亮度柔光冰銀定位點（精準對應 244x80 放大地圖座標） -->
+            <!-- 所在地低亮度柔光冰銀定位點（精準對應 274x90 超大世界地圖座標） -->
             <ListConfiguration id="loc_city">
-                <ListOption id="tw"><PartImage x="297" y="55" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="tyo"><PartImage x="309" y="49" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="sel"><PartImage x="300" y="48" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="sin"><PartImage x="285" y="67" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="syd"><PartImage x="316" y="85" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="lon"><PartImage x="217" y="41" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="nyc"><PartImage x="169" y="47" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="lax"><PartImage x="140" y="50" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="tw"><PartImage x="306" y="56" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="tyo"><PartImage x="319" y="50" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="sel"><PartImage x="310" y="48" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="sin"><PartImage x="293" y="70" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="syd"><PartImage x="328" y="91" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="lon"><PartImage x="217" y="40" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="nyc"><PartImage x="163" y="47" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
+                <ListOption id="lax"><PartImage x="131" y="50" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
                 <ListOption id="off" />
             </ListConfiguration>
 
@@ -253,60 +253,60 @@
                     <Expression name="e_fri"><![CDATA[[DAY_OF_WEEK] == 6]]></Expression>
                 </Expressions>
                 <Compare expression="e_sun">
-                    <PartText x="191" y="155" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
+                    <PartText x="191" y="151" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
                         <Text align="CENTER"><Font family="quantico_bold" size="14" color="#FFFFFF">SUN</Font></Text>
                     </PartText>
                 </Compare>
                 <Compare expression="e_mon">
-                    <PartText x="191" y="155" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
+                    <PartText x="191" y="151" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
                         <Text align="CENTER"><Font family="quantico_bold" size="14" color="#FFFFFF">MON</Font></Text>
                     </PartText>
                 </Compare>
                 <Compare expression="e_tue">
-                    <PartText x="191" y="155" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
+                    <PartText x="191" y="151" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
                         <Text align="CENTER"><Font family="quantico_bold" size="14" color="#FFFFFF">TUE</Font></Text>
                     </PartText>
                 </Compare>
                 <Compare expression="e_wed">
-                    <PartText x="191" y="155" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
+                    <PartText x="191" y="151" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
                         <Text align="CENTER"><Font family="quantico_bold" size="14" color="#FFFFFF">WED</Font></Text>
                     </PartText>
                 </Compare>
                 <Compare expression="e_thu">
-                    <PartText x="191" y="155" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
+                    <PartText x="191" y="151" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
                         <Text align="CENTER"><Font family="quantico_bold" size="14" color="#FFFFFF">THU</Font></Text>
                     </PartText>
                 </Compare>
                 <Compare expression="e_fri">
-                    <PartText x="191" y="155" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
+                    <PartText x="191" y="151" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
                         <Text align="CENTER"><Font family="quantico_bold" size="14" color="#FFFFFF">FRI</Font></Text>
                     </PartText>
                 </Compare>
                 <Default>
-                    <PartText x="191" y="155" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
+                    <PartText x="191" y="151" width="68" height="20" tintColor="[CONFIGURATION.theme.4]">
                         <Text align="CENTER"><Font family="quantico_bold" size="14" color="#FFFFFF">SAT</Font></Text>
                     </PartText>
                 </Default>
             </Condition>
 
-            <!-- 左側直條：今日步數目標達成率（5px 純黑鏤空細框，橘白漸層；單一 clamp 畫法零冗餘分支） -->
-            <PartDraw x="74" y="179" width="5" height="96">
-                <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+            <!-- 左側直條：今日步數目標達成率（外推貼框 x=46，height=104，與右側 x=399 達 0px 鏡像對稱） -->
+            <PartDraw x="46" y="174" width="5" height="104">
+                <RoundRectangle x="0.5" y="0.5" width="4" height="103" cornerRadiusX="2" cornerRadiusY="2">
                     <Stroke color="#2B323E" thickness="1" />
                 </RoundRectangle>
             </PartDraw>
-            <PartDraw x="74" y="179" width="5" height="96">
-                <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                    <Transform target="y" value="96 * (1.0 - clamp([STEP_PERCENT] / 100.0, 0, 1))" />
-                    <Transform target="height" value="96 * clamp([STEP_PERCENT] / 100.0, 0, 1)" />
+            <PartDraw x="46" y="174" width="5" height="104">
+                <RoundRectangle x="0" y="104" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                    <Transform target="y" value="104 * (1.0 - clamp([STEP_PERCENT] / 100.0, 0, 1))" />
+                    <Transform target="height" value="104 * clamp([STEP_PERCENT] / 100.0, 0, 1)" />
                     <Fill color="#FFDCE5F0">
-                        <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFDCE5F0 #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
+                        <LinearGradient startX="0" startY="0" endX="0" endY="104" colors="#FFDCE5F0 #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
                     </Fill>
                 </RoundRectangle>
             </PartDraw>
 
-            <!-- 中央 LCD 未點亮 3px 稀疏點點底影 88:88 -->
-            <PartImage x="84" y="176" width="282" height="102">
+            <!-- 中央 LCD 未點亮 3px 稀疏點點底影 88:88（滿版撐寬 334x112） -->
+            <PartImage x="58" y="171" width="334" height="112">
                 <Image resource="seg7_ghost" />
             </PartImage>
 
@@ -346,7 +346,7 @@
                     </Font>
                 </Text>
             </PartText>
-            <!-- 亮屏專屬中央 7 段數位時間與冒號（方案 B 氣溫變色僅在亮屏運作，與 AOD 徹底解耦讓 MCU 完整休眠） -->
+            <!-- 亮屏專屬中央滿版 7 段數位時間與冒號（334x112；<20°C 冰寒冰川藍 #72C4EB / 20-32°C 柔銀白 / >32°C 柔橘紅） -->
             <BooleanConfiguration id="temp_color">
                 <BooleanOption id="TRUE">
                     <Condition>
@@ -355,56 +355,56 @@
                             <Expression name="tc_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
                         </Expressions>
                         <Compare expression="tc_cold">
-                            <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="#A8D5EE">
-                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                                    <BitmapFont family="seg7" size="102" />
+                            <DigitalClock x="58" y="171" width="334" height="112" alpha="255" tintColor="#72C4EB">
+                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="152" height="112" align="CENTER">
+                                    <BitmapFont family="seg7" size="112" />
                                 </TimeText>
-                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                                    <BitmapFont family="seg7" size="102" />
+                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="182" y="0" width="152" height="112" align="CENTER">
+                                    <BitmapFont family="seg7" size="112" />
                                 </TimeText>
                             </DigitalClock>
-                            <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="#A8D5EE">
+                            <PartImage x="210" y="171" width="30" height="112" alpha="255" tintColor="#72C4EB">
                                 <Image resource="seg7_colon" />
                             </PartImage>
                         </Compare>
                         <Compare expression="tc_hot">
-                            <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="#E29578">
-                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                                    <BitmapFont family="seg7" size="102" />
+                            <DigitalClock x="58" y="171" width="334" height="112" alpha="255" tintColor="#E29578">
+                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="152" height="112" align="CENTER">
+                                    <BitmapFont family="seg7" size="112" />
                                 </TimeText>
-                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                                    <BitmapFont family="seg7" size="102" />
+                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="182" y="0" width="152" height="112" align="CENTER">
+                                    <BitmapFont family="seg7" size="112" />
                                 </TimeText>
                             </DigitalClock>
-                            <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="#E29578">
+                            <PartImage x="210" y="171" width="30" height="112" alpha="255" tintColor="#E29578">
                                 <Image resource="seg7_colon" />
                             </PartImage>
                         </Compare>
                         <Default>
-                            <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                                    <BitmapFont family="seg7" size="102" />
+                            <DigitalClock x="58" y="171" width="334" height="112" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="152" height="112" align="CENTER">
+                                    <BitmapFont family="seg7" size="112" />
                                 </TimeText>
-                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                                    <BitmapFont family="seg7" size="102" />
+                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="182" y="0" width="152" height="112" align="CENTER">
+                                    <BitmapFont family="seg7" size="112" />
                                 </TimeText>
                             </DigitalClock>
-                            <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                            <PartImage x="210" y="171" width="30" height="112" alpha="255" tintColor="[CONFIGURATION.theme.2]">
                                 <Image resource="seg7_colon" />
                             </PartImage>
                         </Default>
                     </Condition>
                 </BooleanOption>
                 <BooleanOption id="FALSE">
-                    <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-                        <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                            <BitmapFont family="seg7" size="102" />
+                    <DigitalClock x="58" y="171" width="334" height="112" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                        <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="152" height="112" align="CENTER">
+                            <BitmapFont family="seg7" size="112" />
                         </TimeText>
-                        <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                            <BitmapFont family="seg7" size="102" />
+                        <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="182" y="0" width="152" height="112" align="CENTER">
+                            <BitmapFont family="seg7" size="112" />
                         </TimeText>
                     </DigitalClock>
-                    <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                    <PartImage x="210" y="171" width="30" height="112" alpha="255" tintColor="[CONFIGURATION.theme.2]">
                         <Image resource="seg7_colon" />
                     </PartImage>
                 </BooleanOption>
@@ -415,7 +415,7 @@
              2. 極致省電 AOD 核心層（零動態電量／零氣溫條件，利於 Pixel Watch MCU 深度休眠）
              ================================================================= -->
         <!-- 中上日期 YYYY-MM-DD（放大至 16px，平滑降暗至 95 進入低耗電 AOD） -->
-        <PartText x="147" y="108" width="156" height="24" alpha="255">
+        <PartText x="147" y="109" width="156" height="24" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="95" />
             <Text align="CENTER">
                 <Font family="quantico_reg" size="16" color="#9EB0C4">
@@ -428,18 +428,18 @@
             </Text>
         </PartText>
 
-        <!-- AOD 專屬純淨單色時鐘（不綁任何氣溫條件與動態資料，精準裁切 282x102 最小化記憶體與功耗） -->
-        <Group name="aod_clock_layer" x="84" y="176" width="282" height="102" alpha="0">
+        <!-- AOD 專屬純淨單色時鐘（334x112，不綁氣溫與動態資料，最小化功耗） -->
+        <Group name="aod_clock_layer" x="58" y="171" width="334" height="112" alpha="0">
             <Variant mode="AMBIENT" target="alpha" value="105" />
-            <DigitalClock x="0" y="0" width="282" height="102" alpha="255" tintColor="#DCE5F0">
-                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                    <BitmapFont family="seg7" size="102" />
+            <DigitalClock x="0" y="0" width="334" height="112" alpha="255" tintColor="#DCE5F0">
+                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="152" height="112" align="CENTER">
+                    <BitmapFont family="seg7" size="112" />
                 </TimeText>
-                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                    <BitmapFont family="seg7" size="102" />
+                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="182" y="0" width="152" height="112" align="CENTER">
+                    <BitmapFont family="seg7" size="112" />
                 </TimeText>
             </DigitalClock>
-            <PartImage x="128" y="0" width="26" height="102" alpha="255" tintColor="#DCE5F0">
+            <PartImage x="152" y="0" width="30" height="112" alpha="255" tintColor="#DCE5F0">
                 <Image resource="seg7_colon" />
             </PartImage>
         </Group>
@@ -465,12 +465,12 @@
                             <Expression name="s1_ni_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
                         </Expressions>
                         <Compare expression="s1_ic_cold">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#7EC8E8">
+                            <PartImage x="10" y="6" width="22" height="22" tintColor="#58B8E8">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
                             <PartText x="34" y="1" width="68" height="30">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#7EC8E8">
+                                    <Font family="quantico_bold" size="24" color="#58B8E8">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -503,7 +503,7 @@
                         <Compare expression="s1_ni_cold">
                             <PartText x="2" y="1" width="98" height="30">
                                 <Text align="END" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#7EC8E8">
+                                    <Font family="quantico_bold" size="24" color="#58B8E8">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -569,12 +569,12 @@
                             <Expression name="s1r_ni_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
                         </Expressions>
                         <Compare expression="s1r_ic_cold">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#7EC8E8">
+                            <PartImage x="10" y="6" width="22" height="22" tintColor="#58B8E8">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
                             <PartText x="34" y="1" width="68" height="30">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#7EC8E8">
+                                    <Font family="quantico_bold" size="24" color="#58B8E8">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -607,7 +607,7 @@
                         <Compare expression="s1r_ni_cold">
                             <PartText x="2" y="1" width="98" height="30">
                                 <Text align="END" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#7EC8E8">
+                                    <Font family="quantico_bold" size="24" color="#58B8E8">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -721,8 +721,8 @@
             </Complication>
         </ComplicationSlot>
 
-        <!-- 槽位 2：右上固定系統未讀通知藍鈴鐺（移至 340,96 與右上資訊對齊，不佔自訂選單） -->
-        <ComplicationSlot x="340" y="96" width="18" height="18" slotId="2" displayName="slot_notif"
+        <!-- 槽位 2：左上固定系統未讀通知藍鈴鐺（移至 10 點鐘 96,93 平衡左右視覺重量） -->
+        <ComplicationSlot x="96" y="93" width="18" height="18" slotId="2" displayName="slot_notif"
             supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="FALSE">
             <BoundingRoundBox x="0" y="0" width="18" height="18" outlinePadding="1.0" />
             <DefaultProviderPolicy defaultSystemProvider="UNREAD_NOTIFICATION_COUNT" defaultSystemProviderType="SHORT_TEXT" />
@@ -771,24 +771,24 @@
                             <Expression name="s3_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                         </Expressions>
                         <Compare expression="s3_icon">
-                            <PartImage x="1" y="4" width="19" height="19" tintColor="#38BDF8">
+                            <PartImage x="2" y="5" width="16" height="16" tintColor="#7AB0D4">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="24" y="1" width="74" height="25">
+                            <PartText x="21" y="2" width="77" height="24">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_reg" size="16" color="#CBD5E1">
+                                    <Font family="quantico_reg" size="15" color="#9EB0C4">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
                         <Default>
-                            <PartImage x="0" y="4" width="20" height="18">
+                            <PartImage x="1" y="6" width="17" height="15">
                                 <Image resource="icon_sunrise" />
                             </PartImage>
-                            <PartText x="24" y="1" width="74" height="25">
+                            <PartText x="21" y="2" width="77" height="24">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_reg" size="16" color="#CBD5E1">
+                                    <Font family="quantico_reg" size="15" color="#9EB0C4">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -805,24 +805,24 @@
                             <Expression name="s3r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                         </Expressions>
                         <Compare expression="s3r_icon">
-                            <PartImage x="1" y="4" width="19" height="19" tintColor="#38BDF8">
+                            <PartImage x="2" y="5" width="16" height="16" tintColor="#7AB0D4">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="24" y="1" width="74" height="25">
+                            <PartText x="21" y="2" width="77" height="24">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_reg" size="16" color="#CBD5E1">
+                                    <Font family="quantico_reg" size="15" color="#9EB0C4">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
                         <Default>
-                            <PartImage x="0" y="4" width="20" height="18">
+                            <PartImage x="1" y="6" width="17" height="15">
                                 <Image resource="icon_sunrise" />
                             </PartImage>
-                            <PartText x="24" y="1" width="74" height="25">
+                            <PartText x="21" y="2" width="77" height="24">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_reg" size="16" color="#CBD5E1">
+                                    <Font family="quantico_reg" size="15" color="#9EB0C4">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -846,24 +846,24 @@
                             <Expression name="s4_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                         </Expressions>
                         <Compare expression="s4_icon">
-                            <PartImage x="1" y="5" width="20" height="20" tintColor="#38BDF8">
+                            <PartImage x="2" y="6" width="15" height="15" tintColor="#6B98B8">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="24" y="1" width="76" height="27">
+                            <PartText x="21" y="1" width="79" height="26">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="19" color="#CBD5E1">
+                                    <Font family="quantico_bold" size="18" color="#CBD5E1">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
                         <Default>
-                            <PartImage x="0" y="6" width="20" height="18">
+                            <PartImage x="1" y="6" width="16" height="14">
                                 <Image resource="icon_sunset" />
                             </PartImage>
-                            <PartText x="24" y="1" width="76" height="27">
+                            <PartText x="21" y="1" width="79" height="26">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="19" color="#CBD5E1">
+                                    <Font family="quantico_bold" size="18" color="#CBD5E1">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -880,24 +880,24 @@
                             <Expression name="s4r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                         </Expressions>
                         <Compare expression="s4r_icon">
-                            <PartImage x="1" y="5" width="20" height="20" tintColor="#38BDF8">
+                            <PartImage x="2" y="6" width="15" height="15" tintColor="#6B98B8">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="24" y="1" width="76" height="27">
+                            <PartText x="21" y="1" width="79" height="26">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="19" color="#CBD5E1">
+                                    <Font family="quantico_bold" size="18" color="#CBD5E1">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
                         <Default>
-                            <PartImage x="0" y="6" width="20" height="18">
+                            <PartImage x="1" y="6" width="16" height="14">
                                 <Image resource="icon_sunset" />
                             </PartImage>
-                            <PartText x="24" y="1" width="76" height="27">
+                            <PartText x="21" y="1" width="79" height="26">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="19" color="#CBD5E1">
+                                    <Font family="quantico_bold" size="18" color="#CBD5E1">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
@@ -909,16 +909,16 @@
         </ComplicationSlot>
 
         <!-- 槽位 5：右側每日準備度進度條（5px 純黑鏤空細框，高綠 65+ / 中黃橘 30-64 / 低紅 <30） -->
-        <ComplicationSlot x="362" y="173" width="24" height="108" slotId="5" displayName="slot_readiness"
+        <ComplicationSlot x="390" y="168" width="24" height="116" slotId="5" displayName="slot_readiness"
             supportedTypes="RANGED_VALUE GOAL_PROGRESS EMPTY">
-            <BoundingRoundBox x="0" y="0" width="24" height="108" outlinePadding="2.0" />
+            <BoundingRoundBox x="0" y="0" width="24" height="116" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
 
             <Complication type="RANGED_VALUE">
-                <Group name="s5_ranged_value" x="0" y="0" width="24" height="108" alpha="255">
+                <Group name="s5_ranged_value" x="0" y="0" width="24" height="116" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <PartDraw x="9" y="6" width="5" height="96">
-                    <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                <PartDraw x="9" y="6" width="5" height="104">
+                    <RoundRectangle x="0.5" y="0.5" width="4" height="103" cornerRadiusX="2" cornerRadiusY="2">
                         <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
                 </PartDraw>
@@ -928,34 +928,34 @@
                         <Expression name="r_mid"><![CDATA[(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0) && ((([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) * 100.0 / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) >= 30)]]></Expression>
                     </Expressions>
                     <Compare expression="r_high">
-                        <PartDraw x="9" y="6" width="5" height="96">
-                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="96 * (1.0 - clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
-                                <Transform target="height" value="96 * clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
+                        <PartDraw x="9" y="6" width="5" height="104">
+                            <RoundRectangle x="0" y="104" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                                <Transform target="y" value="104 * (1.0 - clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
+                                <Transform target="height" value="104 * clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
                                 <Fill color="#FFDCE5F0">
-                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFDCE5F0 #FF86EFAC #FF22C55E" positions="0.0 0.52 1.0" />
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="104" colors="#FFDCE5F0 #FF86EFAC #FF22C55E" positions="0.0 0.52 1.0" />
                                 </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Compare expression="r_mid">
-                        <PartDraw x="9" y="6" width="5" height="96">
-                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="96 * (1.0 - clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
-                                <Transform target="height" value="96 * clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
+                        <PartDraw x="9" y="6" width="5" height="104">
+                            <RoundRectangle x="0" y="104" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                                <Transform target="y" value="104 * (1.0 - clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1))" />
+                                <Transform target="height" value="104 * clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
                                 <Fill color="#FFFFFBEB">
-                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFFBEB #FFFCD34D #FFF59E0B" positions="0.0 0.52 1.0" />
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="104" colors="#FFFFFBEB #FFFCD34D #FFF59E0B" positions="0.0 0.52 1.0" />
                                 </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Default>
-                        <PartDraw x="9" y="6" width="5" height="96">
-                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * (1.0 - clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)) : 96)" />
-                                <Transform target="height" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1) : 0)" />
+                        <PartDraw x="9" y="6" width="5" height="104">
+                            <RoundRectangle x="0" y="104" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                                <Transform target="y" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 104 * (1.0 - clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)) : 104)" />
+                                <Transform target="height" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 104 * clamp((1.0 * ([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN])) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1) : 0)" />
                                 <Fill color="#FFFFE4E6">
-                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFE4E6 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="104" colors="#FFFFE4E6 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
                                 </Fill>
                             </RoundRectangle>
                         </PartDraw>
@@ -965,10 +965,10 @@
             </Complication>
 
             <Complication type="GOAL_PROGRESS">
-                <Group name="s5_goal_progress" x="0" y="0" width="24" height="108" alpha="255">
+                <Group name="s5_goal_progress" x="0" y="0" width="24" height="116" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <PartDraw x="9" y="6" width="5" height="96">
-                    <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                <PartDraw x="9" y="6" width="5" height="104">
+                    <RoundRectangle x="0.5" y="0.5" width="4" height="103" cornerRadiusX="2" cornerRadiusY="2">
                         <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
                 </PartDraw>
@@ -978,34 +978,34 @@
                         <Expression name="g_mid"><![CDATA[([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0) && (([COMPLICATION.GOAL_PROGRESS_VALUE] * 100.0 / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]) >= 30)]]></Expression>
                     </Expressions>
                     <Compare expression="g_high">
-                        <PartDraw x="9" y="6" width="5" height="96">
-                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="96 * (1.0 - clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
-                                <Transform target="height" value="96 * clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
+                        <PartDraw x="9" y="6" width="5" height="104">
+                            <RoundRectangle x="0" y="104" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                                <Transform target="y" value="104 * (1.0 - clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
+                                <Transform target="height" value="104 * clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
                                 <Fill color="#FFDCE5F0">
-                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFDCE5F0 #FF86EFAC #FF22C55E" positions="0.0 0.52 1.0" />
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="104" colors="#FFDCE5F0 #FF86EFAC #FF22C55E" positions="0.0 0.52 1.0" />
                                 </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Compare expression="g_mid">
-                        <PartDraw x="9" y="6" width="5" height="96">
-                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="96 * (1.0 - clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
-                                <Transform target="height" value="96 * clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
+                        <PartDraw x="9" y="6" width="5" height="104">
+                            <RoundRectangle x="0" y="104" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                                <Transform target="y" value="104 * (1.0 - clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1))" />
+                                <Transform target="height" value="104 * clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)" />
                                 <Fill color="#FFFFFBEB">
-                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFFBEB #FFFCD34D #FFF59E0B" positions="0.0 0.52 1.0" />
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="104" colors="#FFFFFBEB #FFFCD34D #FFF59E0B" positions="0.0 0.52 1.0" />
                                 </Fill>
                             </RoundRectangle>
                         </PartDraw>
                     </Compare>
                     <Default>
-                        <PartDraw x="9" y="6" width="5" height="96">
-                            <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * (1.0 - clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)) : 96)" />
-                                <Transform target="height" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1) : 0)" />
+                        <PartDraw x="9" y="6" width="5" height="104">
+                            <RoundRectangle x="0" y="104" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                                <Transform target="y" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 104 * (1.0 - clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)) : 104)" />
+                                <Transform target="height" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 104 * clamp((1.0 * [COMPLICATION.GOAL_PROGRESS_VALUE]) / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1) : 0)" />
                                 <Fill color="#FFFFE4E6">
-                                    <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFE4E6 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
+                                    <LinearGradient startX="0" startY="0" endX="0" endY="104" colors="#FFFFE4E6 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
                                 </Fill>
                             </RoundRectangle>
                         </PartDraw>
@@ -1015,10 +1015,10 @@
             </Complication>
 
             <Complication type="EMPTY">
-                <Group name="s5_empty" x="0" y="0" width="24" height="108" alpha="255">
+                <Group name="s5_empty" x="0" y="0" width="24" height="116" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                <PartDraw x="9" y="6" width="5" height="96">
-                    <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
+                <PartDraw x="9" y="6" width="5" height="104">
+                    <RoundRectangle x="0.5" y="0.5" width="4" height="103" cornerRadiusX="2" cornerRadiusY="2">
                         <Stroke color="#2B323E" thickness="1" />
                     </RoundRectangle>
                 </PartDraw>
@@ -1027,7 +1027,7 @@
         </ComplicationSlot>
 
         <!-- 槽位 7：下方左欄 HR（放大圖示 32x30 ＋ 25px 粗體數字，點擊直達心率頁） -->
-        <ComplicationSlot x="76" y="284" width="92" height="84" slotId="7" displayName="slot_hr"
+        <ComplicationSlot x="70" y="288" width="92" height="84" slotId="7" displayName="slot_hr"
             supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
             <BoundingRoundBox x="0" y="0" width="92" height="84" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
@@ -1092,7 +1092,7 @@
         </ComplicationSlot>
 
         <!-- 槽位 8：下方中欄 STEPS（放大圖示 32x32 ＋ 25px 粗體數字，點擊直達步數頁） -->
-        <ComplicationSlot x="174" y="284" width="102" height="84" slotId="8" displayName="slot_steps"
+        <ComplicationSlot x="174" y="288" width="102" height="84" slotId="8" displayName="slot_steps"
             supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS EMPTY">
             <BoundingRoundBox x="0" y="0" width="102" height="84" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
@@ -1177,7 +1177,7 @@
         </ComplicationSlot>
 
         <!-- 槽位 6：下方右欄 KCAL（放大圖示 32x32 ＋ 25px 粗體數字，點擊直達卡路里頁） -->
-        <ComplicationSlot x="282" y="284" width="92" height="84" slotId="6" displayName="slot_kcal"
+        <ComplicationSlot x="288" y="288" width="92" height="84" slotId="6" displayName="slot_kcal"
             supportedTypes="SHORT_TEXT RANGED_VALUE GOAL_PROGRESS EMPTY">
             <BoundingRoundBox x="0" y="0" width="92" height="84" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
