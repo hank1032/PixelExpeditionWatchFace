@@ -2,8 +2,9 @@
 <resources>
     <string name="watch_face_name">遠征 Pixel</string>
 
-    <!-- 7 個自訂資料槽位名稱 -->
+    <!-- 8 個資料槽位名稱（槽位 2 為固定系統未讀通知，不佔自訂列表） -->
     <string name="slot_weather_main">左上天氣（溫度＋高低溫）</string>
+    <string name="slot_notif">右上未讀通知</string>
     <string name="slot_sunrise">右上日出日落</string>
     <string name="slot_right_sub">右上副資訊（降雨／時鐘／鬧鐘）</string>
     <string name="slot_readiness">右側準備度條</string>
@@ -19,6 +20,17 @@
     <string name="theme_crimson">熾焰紅黑</string>
     <string name="theme_stealth">鈦金極簡銀</string>
     <string name="theme_cyber">賽博紫電</string>
-    <!-- 省電開關 -->
+    <!-- 省電開關、氣溫變色與所在地標點 -->
     <string name="opt_show_seconds">顯示即時秒數（關閉更省電）</string>
+    <string name="opt_temp_color">時間隨氣溫變色（&lt;20°藍／&gt;32°紅）</string>
+    <string name="loc_pin_name">地圖所在地標點</string>
+    <string name="loc_tw">台灣（台北）</string>
+    <string name="loc_tyo">日本（東京）</string>
+    <string name="loc_sel">韓國（首爾）</string>
+    <string name="loc_sin">新加坡</string>
+    <string name="loc_syd">澳洲（雪梨）</string>
+    <string name="loc_lon">英國（倫敦）</string>
+    <string name="loc_nyc">美國（紐約）</string>
+    <string name="loc_lax">美國（洛杉磯）</string>
+    <string name="loc_off">關閉標點</string>
 </resources>
