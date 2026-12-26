@@ -118,9 +118,9 @@
                 <Default><PartImage x="103" y="27" width="244" height="80"><Image resource="night_23" /></PartImage></Default>
             </Condition>
 
-            <!-- 隨太陽經度移動的暖金太陽點（精準對應 244x80 放大地圖） -->
+            <!-- 隨太陽經度移動的暖金太陽點（精準對應 244x80 放大地圖；每 15 分鐘步進一次省去每分鐘無感重繪） -->
             <PartImage x="216" y="60" width="18" height="18" alpha="255">
-                <Transform target="x" value="100 + 232 * (1.0 - (((([HOUR_0_23] + ([MINUTE] / 60.0) - 8.0) + 24.0) % 24.0) / 24.0))" />
+                <Transform target="x" value="100 + 232 * (1.0 - (((([HOUR_0_23] + (floor([MINUTE] / 15) * 0.25) - 8.0) + 24.0) % 24.0) / 24.0))" />
                 <Image resource="sun_dot" />
             </PartImage>
 
@@ -289,37 +289,21 @@
                 </Default>
             </Condition>
 
-            <!-- 左側直條：今日步數目標達成率（5px 純黑鏤空細框，橘白漸層） -->
+            <!-- 左側直條：今日步數目標達成率（5px 純黑鏤空細框，橘白漸層；單一 clamp 畫法零冗餘分支） -->
             <PartDraw x="74" y="179" width="5" height="96">
                 <RoundRectangle x="0.5" y="0.5" width="4" height="95" cornerRadiusX="2" cornerRadiusY="2">
                     <Stroke color="#2B323E" thickness="1" />
                 </RoundRectangle>
             </PartDraw>
-            <Condition>
-                <Expressions>
-                    <Expression name="stepGoalDone"><![CDATA[[STEP_PERCENT] >= 100]]></Expression>
-                </Expressions>
-                <Compare expression="stepGoalDone">
-                    <PartDraw x="74" y="179" width="5" height="96">
-                        <RoundRectangle x="0" y="0" width="5" height="96" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                            <Fill color="#FFDCE5F0">
-                                <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFDCE5F0 #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
-                            </Fill>
-                        </RoundRectangle>
-                    </PartDraw>
-                </Compare>
-                <Default>
-                    <PartDraw x="74" y="179" width="5" height="96">
-                        <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                            <Transform target="y" value="96 * (1.0 - clamp([STEP_PERCENT] / 100.0, 0, 1))" />
-                            <Transform target="height" value="96 * clamp([STEP_PERCENT] / 100.0, 0, 1)" />
-                            <Fill color="#FFDCE5F0">
-                                <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFDCE5F0 #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
-                            </Fill>
-                        </RoundRectangle>
-                    </PartDraw>
-                </Default>
-            </Condition>
+            <PartDraw x="74" y="179" width="5" height="96">
+                <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
+                    <Transform target="y" value="96 * (1.0 - clamp([STEP_PERCENT] / 100.0, 0, 1))" />
+                    <Transform target="height" value="96 * clamp([STEP_PERCENT] / 100.0, 0, 1)" />
+                    <Fill color="#FFDCE5F0">
+                        <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFDCE5F0 #FFF7C68E #FFF0943A" positions="0.0 0.52 1.0" />
+                    </Fill>
+                </RoundRectangle>
+            </PartDraw>
 
             <!-- 中央 LCD 未點亮 3px 稀疏點點底影 88:88 -->
             <PartImage x="84" y="176" width="282" height="102">
@@ -362,10 +346,73 @@
                     </Font>
                 </Text>
             </PartText>
+            <!-- 亮屏專屬中央 7 段數位時間與冒號（方案 B 氣溫變色僅在亮屏運作，與 AOD 徹底解耦讓 MCU 完整休眠） -->
+            <BooleanConfiguration id="temp_color">
+                <BooleanOption id="TRUE">
+                    <Condition>
+                        <Expressions>
+                            <Expression name="tc_cold"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
+                            <Expression name="tc_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
+                        </Expressions>
+                        <Compare expression="tc_cold">
+                            <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="#A8D5EE">
+                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
+                                    <BitmapFont family="seg7" size="102" />
+                                </TimeText>
+                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
+                                    <BitmapFont family="seg7" size="102" />
+                                </TimeText>
+                            </DigitalClock>
+                            <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="#A8D5EE">
+                                <Image resource="seg7_colon" />
+                            </PartImage>
+                        </Compare>
+                        <Compare expression="tc_hot">
+                            <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="#E29578">
+                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
+                                    <BitmapFont family="seg7" size="102" />
+                                </TimeText>
+                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
+                                    <BitmapFont family="seg7" size="102" />
+                                </TimeText>
+                            </DigitalClock>
+                            <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="#E29578">
+                                <Image resource="seg7_colon" />
+                            </PartImage>
+                        </Compare>
+                        <Default>
+                            <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
+                                    <BitmapFont family="seg7" size="102" />
+                                </TimeText>
+                                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
+                                    <BitmapFont family="seg7" size="102" />
+                                </TimeText>
+                            </DigitalClock>
+                            <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                                <Image resource="seg7_colon" />
+                            </PartImage>
+                        </Default>
+                    </Condition>
+                </BooleanOption>
+                <BooleanOption id="FALSE">
+                    <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                        <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
+                            <BitmapFont family="seg7" size="102" />
+                        </TimeText>
+                        <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
+                            <BitmapFont family="seg7" size="102" />
+                        </TimeText>
+                    </DigitalClock>
+                    <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
+                        <Image resource="seg7_colon" />
+                    </PartImage>
+                </BooleanOption>
+            </BooleanConfiguration>
         </Group>
 
         <!-- =================================================================
-             2. 常亮核心層（單一 DigitalClock + 單一冒號 + 日期 + 避開底部的 AOD 電量）
+             2. 極致省電 AOD 核心層（零動態電量／零氣溫條件，利於 Pixel Watch MCU 深度休眠）
              ================================================================= -->
         <!-- 中上日期 YYYY-MM-DD（放大至 16px，平滑降暗至 95 進入低耗電 AOD） -->
         <PartText x="147" y="108" width="156" height="24" alpha="255">
@@ -381,87 +428,21 @@
             </Text>
         </PartText>
 
-        <!-- 單一中央超大 7 段數位時間與冒號（方案 B：開啟時 <20°C 柔冰藍 / 20-32°C 柔銀白 / >32°C 柔橘紅；每分支皆維持單一時鐘確保 AOD 零閃頓） -->
-        <BooleanConfiguration id="temp_color">
-            <BooleanOption id="TRUE">
-                <Condition>
-                    <Expressions>
-                        <Expression name="tc_cold"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
-                        <Expression name="tc_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
-                    </Expressions>
-                    <Compare expression="tc_cold">
-                        <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="#A8D5EE">
-                            <Variant mode="AMBIENT" target="alpha" value="105" />
-                            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                                <BitmapFont family="seg7" size="102" />
-                            </TimeText>
-                            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                                <BitmapFont family="seg7" size="102" />
-                            </TimeText>
-                        </DigitalClock>
-                        <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="#A8D5EE">
-                            <Variant mode="AMBIENT" target="alpha" value="105" />
-                            <Image resource="seg7_colon" />
-                        </PartImage>
-                    </Compare>
-                    <Compare expression="tc_hot">
-                        <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="#E29578">
-                            <Variant mode="AMBIENT" target="alpha" value="105" />
-                            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                                <BitmapFont family="seg7" size="102" />
-                            </TimeText>
-                            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                                <BitmapFont family="seg7" size="102" />
-                            </TimeText>
-                        </DigitalClock>
-                        <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="#E29578">
-                            <Variant mode="AMBIENT" target="alpha" value="105" />
-                            <Image resource="seg7_colon" />
-                        </PartImage>
-                    </Compare>
-                    <Default>
-                        <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-                            <Variant mode="AMBIENT" target="alpha" value="105" />
-                            <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                                <BitmapFont family="seg7" size="102" />
-                            </TimeText>
-                            <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                                <BitmapFont family="seg7" size="102" />
-                            </TimeText>
-                        </DigitalClock>
-                        <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-                            <Variant mode="AMBIENT" target="alpha" value="105" />
-                            <Image resource="seg7_colon" />
-                        </PartImage>
-                    </Default>
-                </Condition>
-            </BooleanOption>
-            <BooleanOption id="FALSE">
-                <DigitalClock x="84" y="176" width="282" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-                    <Variant mode="AMBIENT" target="alpha" value="105" />
-                    <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
-                        <BitmapFont family="seg7" size="102" />
-                    </TimeText>
-                    <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
-                        <BitmapFont family="seg7" size="102" />
-                    </TimeText>
-                </DigitalClock>
-                <PartImage x="212" y="176" width="26" height="102" alpha="255" tintColor="[CONFIGURATION.theme.2]">
-                    <Variant mode="AMBIENT" target="alpha" value="105" />
-                    <Image resource="seg7_colon" />
-                </PartImage>
-            </BooleanOption>
-        </BooleanConfiguration>
-
-        <!-- AOD 專屬電量顯示（y=294，低亮度 95 省電且避開底部系統圖示） -->
-        <PartText x="185" y="294" width="80" height="22" alpha="0">
-            <Variant mode="AMBIENT" target="alpha" value="95" />
-            <Text align="CENTER">
-                <Font family="quantico_reg" size="14" color="#9EB0C4">
-                    <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
-                </Font>
-            </Text>
-        </PartText>
+        <!-- AOD 專屬純淨單色時鐘（不綁任何氣溫條件與動態資料，精準裁切 282x102 最小化記憶體與功耗） -->
+        <Group name="aod_clock_layer" x="84" y="176" width="282" height="102" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="105" />
+            <DigitalClock x="0" y="0" width="282" height="102" alpha="255" tintColor="#DCE5F0">
+                <TimeText format="hh" hourFormat="SYNC_TO_DEVICE" x="0" y="0" width="128" height="102" align="CENTER">
+                    <BitmapFont family="seg7" size="102" />
+                </TimeText>
+                <TimeText format="mm" hourFormat="SYNC_TO_DEVICE" x="154" y="0" width="128" height="102" align="CENTER">
+                    <BitmapFont family="seg7" size="102" />
+                </TimeText>
+            </DigitalClock>
+            <PartImage x="128" y="0" width="26" height="102" alpha="255" tintColor="#DCE5F0">
+                <Image resource="seg7_colon" />
+            </PartImage>
+        </Group>
 
         <!-- =================================================================
              3. 全部 7 個可點擊自訂 ComplicationSlot（左上整合為大天氣雙行顯示）
@@ -932,8 +913,8 @@
                     <Default>
                         <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)) : 96)" />
-                                <Transform target="height" value="(([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? 96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1) : 0)" />
+                                <Transform target="y" value="96 * (1.0 - clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1), 0, 1))" />
+                                <Transform target="height" value="96 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1), 0, 1)" />
                                 <Fill color="#FFFFF1F2">
                                     <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFF1F2 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
                                 </Fill>
@@ -982,8 +963,8 @@
                     <Default>
                         <PartDraw x="9" y="6" width="5" height="96">
                             <RoundRectangle x="0" y="96" width="5" height="0" cornerRadiusX="2.5" cornerRadiusY="2.5">
-                                <Transform target="y" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1)) : 96)" />
-                                <Transform target="height" value="([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? 96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 0, 1) : 0)" />
+                                <Transform target="y" value="96 * (1.0 - clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / max([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 1), 0, 1))" />
+                                <Transform target="height" value="96 * clamp([COMPLICATION.GOAL_PROGRESS_VALUE] / max([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE], 1), 0, 1)" />
                                 <Fill color="#FFFFF1F2">
                                     <LinearGradient startX="0" startY="0" endX="0" endY="96" colors="#FFFFF1F2 #FFFCA5A5 #FFEF4444" positions="0.0 0.52 1.0" />
                                 </Fill>
