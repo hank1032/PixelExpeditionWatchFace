@@ -501,9 +501,9 @@
              3. 全部 7 個可點擊自訂 ComplicationSlot（左上整合為大天氣雙行顯示）
              ================================================================= -->
 
-        <!-- 槽位 1：左上大資訊區（24px 溫度隨氣溫變色 <20°C 柔冰藍 / 20-32°C 柔銀白 / >32°C 柔橘紅 ＋ 16px 高低溫 TITLE） -->
+        <!-- 槽位 1：左上大資訊區（做法 B：自動適配白天/夜晚雙行順序，避免 12/10° 被截斷，改綁其他資訊一覽也完整支援） -->
         <ComplicationSlot x="62" y="114" width="104" height="62" slotId="1" displayName="slot_weather_main"
-            supportedTypes="SHORT_TEXT RANGED_VALUE LONG_TEXT EMPTY">
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY">
             <BoundingRoundBox x="0" y="0" width="104" height="62" outlinePadding="2.0" />
             <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <Complication type="SHORT_TEXT">
@@ -514,57 +514,71 @@
                             <Expression name="s1_ic_cold"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
                             <Expression name="s1_ic_hot"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
                             <Expression name="s1_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                            <Expression name="s1_ni_cold"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
-                            <Expression name="s1_ni_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
                         </Expressions>
                         <Compare expression="s1_ic_cold">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#58B8E8">
+                            <PartImage x="8" y="6" width="22" height="22" tintColor="#58B8E8">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="34" y="1" width="68" height="30">
-                                <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#58B8E8">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                    </Font>
-                                </Text>
-                            </PartText>
                         </Compare>
                         <Compare expression="s1_ic_hot">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#E29578">
+                            <PartImage x="8" y="6" width="22" height="22" tintColor="#E29578">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="34" y="1" width="68" height="30">
-                                <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#E29578">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                    </Font>
-                                </Text>
-                            </PartText>
                         </Compare>
                         <Compare expression="s1_icon">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#CBD5E1">
+                            <PartImage x="8" y="6" width="22" height="22" tintColor="#CBD5E1">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="34" y="1" width="68" height="30">
+                        </Compare>
+                    </Condition>
+                    <!-- 上行大字（有 TITLE 時放 TITLE 避免白天高低溫顛倒；無 TITLE 時放 TEXT） -->
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1_t_cold"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "") && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
+                            <Expression name="s1_t_hot"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "") && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
+                            <Expression name="s1_t_norm"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "")]]></Expression>
+                            <Expression name="s1_x_cold"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
+                            <Expression name="s1_x_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1_t_cold">
+                            <PartText x="32" y="1" width="70" height="30">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#CBD5E1">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    <Font family="quantico_bold" size="24" color="#58B8E8">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
-                        <Compare expression="s1_ni_cold">
-                            <PartText x="2" y="1" width="98" height="30">
-                                <Text align="END" ellipsis="TRUE">
+                        <Compare expression="s1_t_hot">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="24" color="#E29578">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="s1_t_norm">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="24" color="#CBD5E1">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="s1_x_cold">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
                                     <Font family="quantico_bold" size="24" color="#58B8E8">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
-                        <Compare expression="s1_ni_hot">
-                            <PartText x="2" y="1" width="98" height="30">
-                                <Text align="END" ellipsis="TRUE">
+                        <Compare expression="s1_x_hot">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
                                     <Font family="quantico_bold" size="24" color="#E29578">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
@@ -572,8 +586,8 @@
                             </PartText>
                         </Compare>
                         <Default>
-                            <PartText x="2" y="1" width="98" height="30">
-                                <Text align="END" ellipsis="TRUE">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
                                     <Font family="quantico_bold" size="24" color="#CBD5E1">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
@@ -581,22 +595,23 @@
                             </PartText>
                         </Default>
                     </Condition>
+                    <!-- 下行小字（96px 寬：有 TITLE 時放完整 TEXT 如 12/10°；無 TITLE 時補系統今日高低溫） -->
                     <Condition>
                         <Expressions>
-                            <Expression name="s1_title"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                            <Expression name="s1_has_title"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "")]]></Expression>
                             <Expression name="s1_wx_hl"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
                         </Expressions>
-                        <Compare expression="s1_title">
-                            <PartText x="0" y="31" width="88" height="24">
+                        <Compare expression="s1_has_title">
+                            <PartText x="0" y="31" width="96" height="24">
                                 <Text align="CENTER" ellipsis="TRUE">
                                     <Font family="quantico_reg" size="16" color="#9EB0C4">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
                         <Compare expression="s1_wx_hl">
-                            <PartText x="0" y="31" width="88" height="24">
+                            <PartText x="0" y="31" width="96" height="24">
                                 <Text align="CENTER" ellipsis="TRUE">
                                     <Font family="quantico_reg" size="16" color="#9EB0C4">
                                         <Template><![CDATA[%d/%d°]]>
@@ -618,57 +633,70 @@
                             <Expression name="s1r_ic_cold"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
                             <Expression name="s1r_ic_hot"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
                             <Expression name="s1r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                            <Expression name="s1r_ni_cold"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
-                            <Expression name="s1r_ni_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
                         </Expressions>
                         <Compare expression="s1r_ic_cold">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#58B8E8">
+                            <PartImage x="8" y="6" width="22" height="22" tintColor="#58B8E8">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="34" y="1" width="68" height="30">
-                                <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#58B8E8">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                    </Font>
-                                </Text>
-                            </PartText>
                         </Compare>
                         <Compare expression="s1r_ic_hot">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#E29578">
+                            <PartImage x="8" y="6" width="22" height="22" tintColor="#E29578">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="34" y="1" width="68" height="30">
-                                <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#E29578">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                    </Font>
-                                </Text>
-                            </PartText>
                         </Compare>
                         <Compare expression="s1r_icon">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#CBD5E1">
+                            <PartImage x="8" y="6" width="22" height="22" tintColor="#CBD5E1">
                                 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                             </PartImage>
-                            <PartText x="34" y="1" width="68" height="30">
+                        </Compare>
+                    </Condition>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="s1r_t_cold"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "") && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
+                            <Expression name="s1r_t_hot"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "") && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
+                            <Expression name="s1r_t_norm"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "")]]></Expression>
+                            <Expression name="s1r_x_cold"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
+                            <Expression name="s1r_x_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
+                        </Expressions>
+                        <Compare expression="s1r_t_cold">
+                            <PartText x="32" y="1" width="70" height="30">
                                 <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="24" color="#CBD5E1">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                    <Font family="quantico_bold" size="24" color="#58B8E8">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
-                        <Compare expression="s1r_ni_cold">
-                            <PartText x="2" y="1" width="98" height="30">
-                                <Text align="END" ellipsis="TRUE">
+                        <Compare expression="s1r_t_hot">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="24" color="#E29578">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="s1r_t_norm">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
+                                    <Font family="quantico_bold" size="24" color="#CBD5E1">
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                    </Font>
+                                </Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="s1r_x_cold">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
                                     <Font family="quantico_bold" size="24" color="#58B8E8">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
-                        <Compare expression="s1r_ni_hot">
-                            <PartText x="2" y="1" width="98" height="30">
-                                <Text align="END" ellipsis="TRUE">
+                        <Compare expression="s1r_x_hot">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
                                     <Font family="quantico_bold" size="24" color="#E29578">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
@@ -676,8 +704,8 @@
                             </PartText>
                         </Compare>
                         <Default>
-                            <PartText x="2" y="1" width="98" height="30">
-                                <Text align="END" ellipsis="TRUE">
+                            <PartText x="32" y="1" width="70" height="30">
+                                <Text align="START" ellipsis="TRUE">
                                     <Font family="quantico_bold" size="24" color="#CBD5E1">
                                         <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
@@ -687,21 +715,21 @@
                     </Condition>
                     <Condition>
                         <Expressions>
-                            <Expression name="s1r_title"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                            <Expression name="s1r_has_title"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "")]]></Expression>
                             <Expression name="s1r_rng_hl"><![CDATA[([COMPLICATION.RANGED_VALUE_MAX] > [COMPLICATION.RANGED_VALUE_MIN]) && ([COMPLICATION.RANGED_VALUE_MAX] <= 60) && ([COMPLICATION.RANGED_VALUE_MIN] >= -40)]]></Expression>
                             <Expression name="s1r_wx_hl"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
                         </Expressions>
-                        <Compare expression="s1r_title">
-                            <PartText x="0" y="31" width="88" height="24">
+                        <Compare expression="s1r_has_title">
+                            <PartText x="0" y="31" width="96" height="24">
                                 <Text align="CENTER" ellipsis="TRUE">
                                     <Font family="quantico_reg" size="16" color="#9EB0C4">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
                         </Compare>
                         <Compare expression="s1r_rng_hl">
-                            <PartText x="0" y="31" width="88" height="24">
+                            <PartText x="0" y="31" width="96" height="24">
                                 <Text align="CENTER" ellipsis="TRUE">
                                     <Font family="quantico_reg" size="16" color="#9EB0C4">
                                         <Template><![CDATA[%d/%d°]]>
@@ -713,58 +741,13 @@
                             </PartText>
                         </Compare>
                         <Compare expression="s1r_wx_hl">
-                            <PartText x="0" y="31" width="88" height="24">
+                            <PartText x="0" y="31" width="96" height="24">
                                 <Text align="CENTER" ellipsis="TRUE">
                                     <Font family="quantico_reg" size="16" color="#9EB0C4">
                                         <Template><![CDATA[%d/%d°]]>
                                             <Parameter expression="[WEATHER.DAY_TEMPERATURE_HIGH]" />
                                             <Parameter expression="[WEATHER.DAY_TEMPERATURE_LOW]" />
                                         </Template>
-                                    </Font>
-                                </Text>
-                            </PartText>
-                        </Compare>
-                    </Condition>
-                </Group>
-            </Complication>
-            <Complication type="LONG_TEXT">
-                <Group name="s1_long_text" x="0" y="0" width="104" height="62" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Condition>
-                        <Expressions>
-                            <Expression name="s1l_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
-                        </Expressions>
-                        <Compare expression="s1l_icon">
-                            <PartImage x="10" y="6" width="22" height="22" tintColor="#CBD5E1">
-                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                            </PartImage>
-                            <PartText x="34" y="1" width="68" height="30">
-                                <Text align="START" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="22" color="#CBD5E1">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                    </Font>
-                                </Text>
-                            </PartText>
-                        </Compare>
-                        <Default>
-                            <PartText x="2" y="1" width="98" height="30">
-                                <Text align="END" ellipsis="TRUE">
-                                    <Font family="quantico_bold" size="22" color="#CBD5E1">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
-                                    </Font>
-                                </Text>
-                            </PartText>
-                        </Default>
-                    </Condition>
-                    <Condition>
-                        <Expressions>
-                            <Expression name="s1l_title"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
-                        </Expressions>
-                        <Compare expression="s1l_title">
-                            <PartText x="0" y="31" width="88" height="24">
-                                <Text align="CENTER" ellipsis="TRUE">
-                                    <Font family="quantico_reg" size="16" color="#9EB0C4">
-                                        <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TITLE]" /></Template>
                                     </Font>
                                 </Text>
                             </PartText>
