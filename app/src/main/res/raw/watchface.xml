@@ -65,32 +65,32 @@
                 <Image resource="world_map" />
             </PartImage>
 
-            <!-- 即時晝夜明暗陰影層（244x80，每小時依 HOUR_0_23 切換一次，0 額外耗電且全 6 套主題通用） -->
+            <!-- 即時晝夜明暗陰影層（244x80，自動跟隨手錶全球時區轉為 UTC 小時切換，每小時換 1 次零額外耗電且全 6 套主題通用） -->
             <Condition>
                 <Expressions>
-                    <Expression name="nh00"><![CDATA[[HOUR_0_23] == 0]]></Expression>
-                    <Expression name="nh01"><![CDATA[[HOUR_0_23] == 1]]></Expression>
-                    <Expression name="nh02"><![CDATA[[HOUR_0_23] == 2]]></Expression>
-                    <Expression name="nh03"><![CDATA[[HOUR_0_23] == 3]]></Expression>
-                    <Expression name="nh04"><![CDATA[[HOUR_0_23] == 4]]></Expression>
-                    <Expression name="nh05"><![CDATA[[HOUR_0_23] == 5]]></Expression>
-                    <Expression name="nh06"><![CDATA[[HOUR_0_23] == 6]]></Expression>
-                    <Expression name="nh07"><![CDATA[[HOUR_0_23] == 7]]></Expression>
-                    <Expression name="nh08"><![CDATA[[HOUR_0_23] == 8]]></Expression>
-                    <Expression name="nh09"><![CDATA[[HOUR_0_23] == 9]]></Expression>
-                    <Expression name="nh10"><![CDATA[[HOUR_0_23] == 10]]></Expression>
-                    <Expression name="nh11"><![CDATA[[HOUR_0_23] == 11]]></Expression>
-                    <Expression name="nh12"><![CDATA[[HOUR_0_23] == 12]]></Expression>
-                    <Expression name="nh13"><![CDATA[[HOUR_0_23] == 13]]></Expression>
-                    <Expression name="nh14"><![CDATA[[HOUR_0_23] == 14]]></Expression>
-                    <Expression name="nh15"><![CDATA[[HOUR_0_23] == 15]]></Expression>
-                    <Expression name="nh16"><![CDATA[[HOUR_0_23] == 16]]></Expression>
-                    <Expression name="nh17"><![CDATA[[HOUR_0_23] == 17]]></Expression>
-                    <Expression name="nh18"><![CDATA[[HOUR_0_23] == 18]]></Expression>
-                    <Expression name="nh19"><![CDATA[[HOUR_0_23] == 19]]></Expression>
-                    <Expression name="nh20"><![CDATA[[HOUR_0_23] == 20]]></Expression>
-                    <Expression name="nh21"><![CDATA[[HOUR_0_23] == 21]]></Expression>
-                    <Expression name="nh22"><![CDATA[[HOUR_0_23] == 22]]></Expression>
+                    <Expression name="nh00"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 0]]></Expression>
+                    <Expression name="nh01"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 1]]></Expression>
+                    <Expression name="nh02"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 2]]></Expression>
+                    <Expression name="nh03"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 3]]></Expression>
+                    <Expression name="nh04"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 4]]></Expression>
+                    <Expression name="nh05"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 5]]></Expression>
+                    <Expression name="nh06"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 6]]></Expression>
+                    <Expression name="nh07"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 7]]></Expression>
+                    <Expression name="nh08"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 8]]></Expression>
+                    <Expression name="nh09"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 9]]></Expression>
+                    <Expression name="nh10"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 10]]></Expression>
+                    <Expression name="nh11"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 11]]></Expression>
+                    <Expression name="nh12"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 12]]></Expression>
+                    <Expression name="nh13"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 13]]></Expression>
+                    <Expression name="nh14"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 14]]></Expression>
+                    <Expression name="nh15"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 15]]></Expression>
+                    <Expression name="nh16"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 16]]></Expression>
+                    <Expression name="nh17"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 17]]></Expression>
+                    <Expression name="nh18"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 18]]></Expression>
+                    <Expression name="nh19"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 19]]></Expression>
+                    <Expression name="nh20"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 20]]></Expression>
+                    <Expression name="nh21"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 21]]></Expression>
+                    <Expression name="nh22"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 22]]></Expression>
                 </Expressions>
                 <Compare expression="nh00"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_00" /></PartImage></Compare>
                 <Compare expression="nh01"><PartImage x="103" y="27" width="244" height="80"><Image resource="night_01" /></PartImage></Compare>
@@ -118,9 +118,9 @@
                 <Default><PartImage x="103" y="27" width="244" height="80"><Image resource="night_23" /></PartImage></Default>
             </Condition>
 
-            <!-- 隨太陽經度移動的暖金太陽點（精準對應 244x80 放大地圖；每 15 分鐘步進一次省去每分鐘無感重繪） -->
+            <!-- 隨太陽經度移動的暖金太陽點（自動跟隨全球時區；每 15 分鐘步進一次省去每分鐘無感重繪） -->
             <PartImage x="216" y="60" width="18" height="18" alpha="255">
-                <Transform target="x" value="100 + 232 * (1.0 - (((([HOUR_0_23] + (floor([MINUTE] / 15) * 0.25) - 8.0) + 24.0) % 24.0) / 24.0))" />
+                <Transform target="x" value="100 + 232 * (1.0 - (((([HOUR_0_23] + (floor([MINUTE] / 15) * 0.25) - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) / 24.0))" />
                 <Image resource="sun_dot" />
             </PartImage>
 
