@@ -10,8 +10,20 @@ android {
         applicationId = "com.hank.watchface.pixelexpedition"
         minSdk = 35
         targetSdk = 35
-        versionCode = 13
-        versionName = "1.0.13"
+        versionCode = 14
+        versionName = "1.0.14"
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            val fixedKeystore = rootProject.file("ci-debug.keystore")
+            if (fixedKeystore.exists()) {
+                storeFile = fixedKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
     }
 
     buildTypes {
