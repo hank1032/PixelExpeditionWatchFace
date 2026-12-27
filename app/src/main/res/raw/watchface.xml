@@ -691,61 +691,54 @@
                     </Font>
                 </Text>
             </PartText>
-            <!-- 左上原生即時天氣（9 款彩色圖示＋24px 目前氣溫＋16px 今日高低溫，永不截斷不輪播雜訊） -->
+            <!-- 左上原生即時天氣（單層 IS_AVAILABLE＋9 款彩色圖示含 Default 保底＋24px 氣溫＋16px 今日高低溫） -->
             <Condition>
                 <Expressions>
-                    <Expression name="nwx_sun"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
-                    <Expression name="nwx_moon"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8)]]></Expression>
-                    <Expression name="nwx_pd"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]]]></Expression>
-                    <Expression name="nwx_pn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 14)]]></Expression>
-                    <Expression name="nwx_st"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 9)]]></Expression>
-                    <Expression name="nwx_rn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12)]]></Expression>
-                    <Expression name="nwx_sn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11)]]></Expression>
-                    <Expression name="nwx_fg"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13)]]></Expression>
-                    <Expression name="nwx_cl"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
+                    <Expression name="nwx_avail"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
                 </Expressions>
-                <Compare expression="nwx_sun"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_sun" /></PartImage></Compare>
-                <Compare expression="nwx_moon"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_moon" /></PartImage></Compare>
-                <Compare expression="nwx_pd"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_partly_day" /></PartImage></Compare>
-                <Compare expression="nwx_pn"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_partly_night" /></PartImage></Compare>
-                <Compare expression="nwx_st"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_storm" /></PartImage></Compare>
-                <Compare expression="nwx_rn"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_rain" /></PartImage></Compare>
-                <Compare expression="nwx_sn"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_snow" /></PartImage></Compare>
-                <Compare expression="nwx_fg"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_fog" /></PartImage></Compare>
-                <Compare expression="nwx_cl"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_cloudy" /></PartImage></Compare>
-            </Condition>
-            <Condition>
-                <Expressions>
-                    <Expression name="nwx_t_cold"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
-                    <Expression name="nwx_t_hot"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
-                    <Expression name="nwx_t_norm"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
-                </Expressions>
-                <Compare expression="nwx_t_cold">
-                    <PartText x="94" y="115" width="70" height="30">
-                        <Text align="START"><Font family="quantico_bold" size="24" color="#58B8E8"><Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template></Font></Text>
-                    </PartText>
-                </Compare>
-                <Compare expression="nwx_t_hot">
-                    <PartText x="94" y="115" width="70" height="30">
-                        <Text align="START"><Font family="quantico_bold" size="24" color="#E29578"><Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template></Font></Text>
-                    </PartText>
-                </Compare>
-                <Compare expression="nwx_t_norm">
-                    <PartText x="94" y="115" width="70" height="30">
-                        <Text align="START"><Font family="quantico_bold" size="24" color="#CBD5E1"><Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template></Font></Text>
-                    </PartText>
-                </Compare>
-                <Default>
-                    <PartText x="70" y="115" width="84" height="30">
-                        <Text align="CENTER"><Font family="quantico_bold" size="24" color="#64748B">--°</Font></Text>
-                    </PartText>
-                </Default>
-            </Condition>
-            <Condition>
-                <Expressions>
-                    <Expression name="nwx_hl_ok"><![CDATA[[WEATHER.IS_AVAILABLE]]]></Expression>
-                </Expressions>
-                <Compare expression="nwx_hl_ok">
+                <Compare expression="nwx_avail">
+                    <Condition>
+                        <Expressions>
+                            <Expression name="nwx_sun"><![CDATA[([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && ([HOUR_0_23] >= 6 && [HOUR_0_23] < 18)]]></Expression>
+                            <Expression name="nwx_moon"><![CDATA[([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && ([HOUR_0_23] < 6 || [HOUR_0_23] >= 18)]]></Expression>
+                            <Expression name="nwx_pd"><![CDATA[([WEATHER.CONDITION] == 14) && ([HOUR_0_23] >= 6 && [HOUR_0_23] < 18)]]></Expression>
+                            <Expression name="nwx_pn"><![CDATA[([WEATHER.CONDITION] == 14) && ([HOUR_0_23] < 6 || [HOUR_0_23] >= 18)]]></Expression>
+                            <Expression name="nwx_st"><![CDATA[[WEATHER.CONDITION] == 9]]></Expression>
+                            <Expression name="nwx_rn"><![CDATA[[WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12]]></Expression>
+                            <Expression name="nwx_sn"><![CDATA[[WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11]]></Expression>
+                            <Expression name="nwx_fg"><![CDATA[[WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13]]></Expression>
+                        </Expressions>
+                        <Compare expression="nwx_sun"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_sun" /></PartImage></Compare>
+                        <Compare expression="nwx_moon"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_moon" /></PartImage></Compare>
+                        <Compare expression="nwx_pd"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_partly_day" /></PartImage></Compare>
+                        <Compare expression="nwx_pn"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_partly_night" /></PartImage></Compare>
+                        <Compare expression="nwx_st"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_storm" /></PartImage></Compare>
+                        <Compare expression="nwx_rn"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_rain" /></PartImage></Compare>
+                        <Compare expression="nwx_sn"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_snow" /></PartImage></Compare>
+                        <Compare expression="nwx_fg"><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_fog" /></PartImage></Compare>
+                        <Default><PartImage x="70" y="120" width="22" height="22"><Image resource="wx_cloudy" /></PartImage></Default>
+                    </Condition>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="nwx_t_cold"><![CDATA[[WEATHER.TEMPERATURE] < 20]]></Expression>
+                            <Expression name="nwx_t_hot"><![CDATA[[WEATHER.TEMPERATURE] > 32]]></Expression>
+                        </Expressions>
+                        <Compare expression="nwx_t_cold">
+                            <PartText x="94" y="115" width="70" height="30">
+                                <Text align="START"><Font family="quantico_bold" size="24" color="#58B8E8"><Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template></Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Compare expression="nwx_t_hot">
+                            <PartText x="94" y="115" width="70" height="30">
+                                <Text align="START"><Font family="quantico_bold" size="24" color="#E29578"><Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template></Font></Text>
+                            </PartText>
+                        </Compare>
+                        <Default>
+                            <PartText x="94" y="115" width="70" height="30">
+                                <Text align="START"><Font family="quantico_bold" size="24" color="#CBD5E1"><Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]" /></Template></Font></Text>
+                            </PartText>
+                        </Default>
+                    </Condition>
                     <PartText x="62" y="145" width="96" height="24">
                         <Text align="CENTER">
                             <Font family="quantico_reg" size="16" color="#9EB0C4">
@@ -757,6 +750,11 @@
                         </Text>
                     </PartText>
                 </Compare>
+                <Default>
+                    <PartText x="70" y="115" width="84" height="30">
+                        <Text align="CENTER"><Font family="quantico_bold" size="24" color="#64748B">--°</Font></Text>
+                    </PartText>
+                </Default>
             </Condition>
         </Group>
 
@@ -806,7 +804,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Condition>
                         <Expressions>
-                            <Expression name="s1l_has_txt"><![CDATA[([COMPLICATION.TEXT] != null) && ([COMPLICATION.TEXT] != "")]]></Expression>
+                            <Expression name="s1l_has_txt"><![CDATA[([COMPLICATION.TEXT] != null) && ([COMPLICATION.TEXT] != "") && ([COMPLICATION.TEXT] != "今天沒有任何活動") && ([COMPLICATION.TEXT] != "今日沒有任何活動") && ([COMPLICATION.TEXT] != "沒有活動") && ([COMPLICATION.TEXT] != "無活動") && ([COMPLICATION.TEXT] != "No events") && ([COMPLICATION.TEXT] != "No upcoming events") && ([COMPLICATION.TEXT] != "No events today")]]></Expression>
                         </Expressions>
                         <Compare expression="s1l_has_txt">
                             <!-- 純黑底遮住下方原電量條 ＋ 方案 3 上下極細分隔線（無底色） -->
@@ -892,7 +890,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Condition>
                         <Expressions>
-                            <Expression name="s1s_has_txt"><![CDATA[([COMPLICATION.TEXT] != null) && ([COMPLICATION.TEXT] != "")]]></Expression>
+                            <Expression name="s1s_has_txt"><![CDATA[([COMPLICATION.TEXT] != null) && ([COMPLICATION.TEXT] != "") && ([COMPLICATION.TEXT] != "今天沒有任何活動") && ([COMPLICATION.TEXT] != "今日沒有任何活動") && ([COMPLICATION.TEXT] != "沒有活動") && ([COMPLICATION.TEXT] != "無活動") && ([COMPLICATION.TEXT] != "No events") && ([COMPLICATION.TEXT] != "No upcoming events") && ([COMPLICATION.TEXT] != "No events today")]]></Expression>
                         </Expressions>
                         <Compare expression="s1s_has_txt">
                             <PartDraw x="0" y="0" width="258" height="48">
