@@ -20,17 +20,7 @@
     <string name="theme_crimson">熾焰紅黑</string>
     <string name="theme_stealth">鈦金極簡銀</string>
     <string name="theme_cyber">賽博紫電</string>
-    <!-- 省電開關、氣溫變色與所在地標點 -->
+    <!-- 省電與氣溫主題開關（精簡保留最常用項目，所在地已升級全球 24 時區全自動置中） -->
     <string name="opt_show_seconds">顯示即時秒數（關閉更省電）</string>
     <string name="opt_temp_color">依氣溫自動換主題（&lt;20°冰川／&gt;32°赤紅）</string>
-    <string name="loc_pin_name">地圖所在地標點</string>
-    <string name="loc_tw">台灣（台北）</string>
-    <string name="loc_tyo">日本（東京）</string>
-    <string name="loc_sel">韓國（首爾）</string>
-    <string name="loc_sin">新加坡</string>
-    <string name="loc_syd">澳洲（雪梨）</string>
-    <string name="loc_lon">英國（倫敦）</string>
-    <string name="loc_nyc">美國（紐約）</string>
-    <string name="loc_lax">美國（洛杉磯）</string>
-    <string name="loc_off">關閉標點</string>
 </resources>

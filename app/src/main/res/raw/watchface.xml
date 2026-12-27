@@ -18,18 +18,6 @@
         <BooleanConfiguration id="show_seconds" displayName="opt_show_seconds" defaultValue="FALSE" />
         <!-- 方案 B：時間與溫度隨氣溫變色（<20°C 柔冰藍 / 20-32°C 柔銀白 / >32°C 柔橘紅，可隨時關閉回主題色） -->
         <BooleanConfiguration id="temp_color" displayName="opt_temp_color" defaultValue="TRUE" />
-        <!-- 地圖所在地冰銀定位點（預設台灣，出國時可在手錶自訂一鍵切換，0 耗電） -->
-        <ListConfiguration id="loc_city" displayName="loc_pin_name" defaultValue="tw">
-            <ListOption id="tw"  displayName="loc_tw" />
-            <ListOption id="tyo" displayName="loc_tyo" />
-            <ListOption id="sel" displayName="loc_sel" />
-            <ListOption id="sin" displayName="loc_sin" />
-            <ListOption id="syd" displayName="loc_syd" />
-            <ListOption id="lon" displayName="loc_lon" />
-            <ListOption id="nyc" displayName="loc_nyc" />
-            <ListOption id="lax" displayName="loc_lax" />
-            <ListOption id="off" displayName="loc_off" />
-        </ListConfiguration>
     </UserConfigurations>
 
     <BitmapFonts>
@@ -67,9 +55,59 @@
                             <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="#7A98B4">
                                 <Image resource="dial_bezel" />
                             </PartImage>
-                            <PartImage x="88" y="24" width="274" height="90" alpha="255" tintColor="#58B8E8">
-                                <Image resource="world_map" />
-                            </PartImage>
+                            <Group name="wm_c" x="88" y="24" width="274" height="90">
+                                <Condition>
+                                    <Expressions>
+                                        <Expression name="c_tz00"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 0]]></Expression>
+                                        <Expression name="c_tz01"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 1]]></Expression>
+                                        <Expression name="c_tz02"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 2]]></Expression>
+                                        <Expression name="c_tz03"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 3]]></Expression>
+                                        <Expression name="c_tz04"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 4]]></Expression>
+                                        <Expression name="c_tz05"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 5]]></Expression>
+                                        <Expression name="c_tz06"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 6]]></Expression>
+                                        <Expression name="c_tz07"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 7]]></Expression>
+                                        <Expression name="c_tz08"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 8]]></Expression>
+                                        <Expression name="c_tz09"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 9]]></Expression>
+                                        <Expression name="c_tz10"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 10]]></Expression>
+                                        <Expression name="c_tz11"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 11]]></Expression>
+                                        <Expression name="c_tz12"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 12]]></Expression>
+                                        <Expression name="c_tz13"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 13]]></Expression>
+                                        <Expression name="c_tz14"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 14]]></Expression>
+                                        <Expression name="c_tz15"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 15]]></Expression>
+                                        <Expression name="c_tz16"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 16]]></Expression>
+                                        <Expression name="c_tz17"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 17]]></Expression>
+                                        <Expression name="c_tz18"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 18]]></Expression>
+                                        <Expression name="c_tz19"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 19]]></Expression>
+                                        <Expression name="c_tz20"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 20]]></Expression>
+                                        <Expression name="c_tz21"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 21]]></Expression>
+                                        <Expression name="c_tz22"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 22]]></Expression>
+                                    </Expressions>
+                                    <Compare expression="c_tz00"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_00" /></PartImage></Compare>
+                                    <Compare expression="c_tz01"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_01" /></PartImage></Compare>
+                                    <Compare expression="c_tz02"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_02" /></PartImage></Compare>
+                                    <Compare expression="c_tz03"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_03" /></PartImage></Compare>
+                                    <Compare expression="c_tz04"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_04" /></PartImage></Compare>
+                                    <Compare expression="c_tz05"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_05" /></PartImage></Compare>
+                                    <Compare expression="c_tz06"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_06" /></PartImage></Compare>
+                                    <Compare expression="c_tz07"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_07" /></PartImage></Compare>
+                                    <Compare expression="c_tz08"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_08" /></PartImage></Compare>
+                                    <Compare expression="c_tz09"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_09" /></PartImage></Compare>
+                                    <Compare expression="c_tz10"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_10" /></PartImage></Compare>
+                                    <Compare expression="c_tz11"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_11" /></PartImage></Compare>
+                                    <Compare expression="c_tz12"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_12" /></PartImage></Compare>
+                                    <Compare expression="c_tz13"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_13" /></PartImage></Compare>
+                                    <Compare expression="c_tz14"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_14" /></PartImage></Compare>
+                                    <Compare expression="c_tz15"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_15" /></PartImage></Compare>
+                                    <Compare expression="c_tz16"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_16" /></PartImage></Compare>
+                                    <Compare expression="c_tz17"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_17" /></PartImage></Compare>
+                                    <Compare expression="c_tz18"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_18" /></PartImage></Compare>
+                                    <Compare expression="c_tz19"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_19" /></PartImage></Compare>
+                                    <Compare expression="c_tz20"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_20" /></PartImage></Compare>
+                                    <Compare expression="c_tz21"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_21" /></PartImage></Compare>
+                                    <Compare expression="c_tz22"><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_22" /></PartImage></Compare>
+                                    <Default><PartImage x="0" y="0" width="274" height="90" tintColor="#58B8E8"><Image resource="wmap_23" /></PartImage></Default>
+                                </Condition>
+                            </Group>
                             <PartImage x="100" y="290" width="32" height="30" tintColor="#4FA3D1">
                                 <Image resource="icon_hr" />
                             </PartImage>
@@ -84,9 +122,59 @@
                             <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="#A68882">
                                 <Image resource="dial_bezel" />
                             </PartImage>
-                            <PartImage x="88" y="24" width="274" height="90" alpha="255" tintColor="#DC5048">
-                                <Image resource="world_map" />
-                            </PartImage>
+                            <Group name="wm_h" x="88" y="24" width="274" height="90">
+                                <Condition>
+                                    <Expressions>
+                                        <Expression name="h_tz00"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 0]]></Expression>
+                                        <Expression name="h_tz01"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 1]]></Expression>
+                                        <Expression name="h_tz02"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 2]]></Expression>
+                                        <Expression name="h_tz03"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 3]]></Expression>
+                                        <Expression name="h_tz04"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 4]]></Expression>
+                                        <Expression name="h_tz05"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 5]]></Expression>
+                                        <Expression name="h_tz06"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 6]]></Expression>
+                                        <Expression name="h_tz07"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 7]]></Expression>
+                                        <Expression name="h_tz08"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 8]]></Expression>
+                                        <Expression name="h_tz09"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 9]]></Expression>
+                                        <Expression name="h_tz10"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 10]]></Expression>
+                                        <Expression name="h_tz11"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 11]]></Expression>
+                                        <Expression name="h_tz12"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 12]]></Expression>
+                                        <Expression name="h_tz13"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 13]]></Expression>
+                                        <Expression name="h_tz14"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 14]]></Expression>
+                                        <Expression name="h_tz15"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 15]]></Expression>
+                                        <Expression name="h_tz16"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 16]]></Expression>
+                                        <Expression name="h_tz17"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 17]]></Expression>
+                                        <Expression name="h_tz18"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 18]]></Expression>
+                                        <Expression name="h_tz19"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 19]]></Expression>
+                                        <Expression name="h_tz20"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 20]]></Expression>
+                                        <Expression name="h_tz21"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 21]]></Expression>
+                                        <Expression name="h_tz22"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 22]]></Expression>
+                                    </Expressions>
+                                    <Compare expression="h_tz00"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_00" /></PartImage></Compare>
+                                    <Compare expression="h_tz01"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_01" /></PartImage></Compare>
+                                    <Compare expression="h_tz02"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_02" /></PartImage></Compare>
+                                    <Compare expression="h_tz03"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_03" /></PartImage></Compare>
+                                    <Compare expression="h_tz04"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_04" /></PartImage></Compare>
+                                    <Compare expression="h_tz05"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_05" /></PartImage></Compare>
+                                    <Compare expression="h_tz06"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_06" /></PartImage></Compare>
+                                    <Compare expression="h_tz07"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_07" /></PartImage></Compare>
+                                    <Compare expression="h_tz08"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_08" /></PartImage></Compare>
+                                    <Compare expression="h_tz09"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_09" /></PartImage></Compare>
+                                    <Compare expression="h_tz10"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_10" /></PartImage></Compare>
+                                    <Compare expression="h_tz11"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_11" /></PartImage></Compare>
+                                    <Compare expression="h_tz12"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_12" /></PartImage></Compare>
+                                    <Compare expression="h_tz13"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_13" /></PartImage></Compare>
+                                    <Compare expression="h_tz14"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_14" /></PartImage></Compare>
+                                    <Compare expression="h_tz15"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_15" /></PartImage></Compare>
+                                    <Compare expression="h_tz16"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_16" /></PartImage></Compare>
+                                    <Compare expression="h_tz17"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_17" /></PartImage></Compare>
+                                    <Compare expression="h_tz18"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_18" /></PartImage></Compare>
+                                    <Compare expression="h_tz19"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_19" /></PartImage></Compare>
+                                    <Compare expression="h_tz20"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_20" /></PartImage></Compare>
+                                    <Compare expression="h_tz21"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_21" /></PartImage></Compare>
+                                    <Compare expression="h_tz22"><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_22" /></PartImage></Compare>
+                                    <Default><PartImage x="0" y="0" width="274" height="90" tintColor="#DC5048"><Image resource="wmap_23" /></PartImage></Default>
+                                </Condition>
+                            </Group>
                             <PartImage x="100" y="290" width="32" height="30" tintColor="#D4682A">
                                 <Image resource="icon_hr" />
                             </PartImage>
@@ -101,9 +189,59 @@
                             <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.theme.3]">
                                 <Image resource="dial_bezel" />
                             </PartImage>
-                            <PartImage x="88" y="24" width="274" height="90" alpha="255" tintColor="[CONFIGURATION.theme.0]">
-                                <Image resource="world_map" />
-                            </PartImage>
+                            <Group name="wm_d" x="88" y="24" width="274" height="90">
+                                <Condition>
+                                    <Expressions>
+                                        <Expression name="d_tz00"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 0]]></Expression>
+                                        <Expression name="d_tz01"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 1]]></Expression>
+                                        <Expression name="d_tz02"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 2]]></Expression>
+                                        <Expression name="d_tz03"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 3]]></Expression>
+                                        <Expression name="d_tz04"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 4]]></Expression>
+                                        <Expression name="d_tz05"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 5]]></Expression>
+                                        <Expression name="d_tz06"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 6]]></Expression>
+                                        <Expression name="d_tz07"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 7]]></Expression>
+                                        <Expression name="d_tz08"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 8]]></Expression>
+                                        <Expression name="d_tz09"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 9]]></Expression>
+                                        <Expression name="d_tz10"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 10]]></Expression>
+                                        <Expression name="d_tz11"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 11]]></Expression>
+                                        <Expression name="d_tz12"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 12]]></Expression>
+                                        <Expression name="d_tz13"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 13]]></Expression>
+                                        <Expression name="d_tz14"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 14]]></Expression>
+                                        <Expression name="d_tz15"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 15]]></Expression>
+                                        <Expression name="d_tz16"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 16]]></Expression>
+                                        <Expression name="d_tz17"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 17]]></Expression>
+                                        <Expression name="d_tz18"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 18]]></Expression>
+                                        <Expression name="d_tz19"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 19]]></Expression>
+                                        <Expression name="d_tz20"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 20]]></Expression>
+                                        <Expression name="d_tz21"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 21]]></Expression>
+                                        <Expression name="d_tz22"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 22]]></Expression>
+                                    </Expressions>
+                                    <Compare expression="d_tz00"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_00" /></PartImage></Compare>
+                                    <Compare expression="d_tz01"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_01" /></PartImage></Compare>
+                                    <Compare expression="d_tz02"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_02" /></PartImage></Compare>
+                                    <Compare expression="d_tz03"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_03" /></PartImage></Compare>
+                                    <Compare expression="d_tz04"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_04" /></PartImage></Compare>
+                                    <Compare expression="d_tz05"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_05" /></PartImage></Compare>
+                                    <Compare expression="d_tz06"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_06" /></PartImage></Compare>
+                                    <Compare expression="d_tz07"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_07" /></PartImage></Compare>
+                                    <Compare expression="d_tz08"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_08" /></PartImage></Compare>
+                                    <Compare expression="d_tz09"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_09" /></PartImage></Compare>
+                                    <Compare expression="d_tz10"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_10" /></PartImage></Compare>
+                                    <Compare expression="d_tz11"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_11" /></PartImage></Compare>
+                                    <Compare expression="d_tz12"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_12" /></PartImage></Compare>
+                                    <Compare expression="d_tz13"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_13" /></PartImage></Compare>
+                                    <Compare expression="d_tz14"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_14" /></PartImage></Compare>
+                                    <Compare expression="d_tz15"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_15" /></PartImage></Compare>
+                                    <Compare expression="d_tz16"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_16" /></PartImage></Compare>
+                                    <Compare expression="d_tz17"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_17" /></PartImage></Compare>
+                                    <Compare expression="d_tz18"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_18" /></PartImage></Compare>
+                                    <Compare expression="d_tz19"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_19" /></PartImage></Compare>
+                                    <Compare expression="d_tz20"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_20" /></PartImage></Compare>
+                                    <Compare expression="d_tz21"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_21" /></PartImage></Compare>
+                                    <Compare expression="d_tz22"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_22" /></PartImage></Compare>
+                                    <Default><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_23" /></PartImage></Default>
+                                </Condition>
+                            </Group>
                             <PartImage x="100" y="290" width="32" height="30" tintColor="[CONFIGURATION.theme.1]">
                                 <Image resource="icon_hr" />
                             </PartImage>
@@ -120,9 +258,59 @@
                     <PartImage x="0" y="0" width="450" height="450" alpha="255" tintColor="[CONFIGURATION.theme.3]">
                         <Image resource="dial_bezel" />
                     </PartImage>
-                    <PartImage x="88" y="24" width="274" height="90" alpha="255" tintColor="[CONFIGURATION.theme.0]">
-                        <Image resource="world_map" />
-                    </PartImage>
+                    <Group name="wm_f" x="88" y="24" width="274" height="90">
+                        <Condition>
+                            <Expressions>
+                                <Expression name="f_tz00"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 0]]></Expression>
+                                <Expression name="f_tz01"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 1]]></Expression>
+                                <Expression name="f_tz02"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 2]]></Expression>
+                                <Expression name="f_tz03"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 3]]></Expression>
+                                <Expression name="f_tz04"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 4]]></Expression>
+                                <Expression name="f_tz05"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 5]]></Expression>
+                                <Expression name="f_tz06"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 6]]></Expression>
+                                <Expression name="f_tz07"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 7]]></Expression>
+                                <Expression name="f_tz08"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 8]]></Expression>
+                                <Expression name="f_tz09"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 9]]></Expression>
+                                <Expression name="f_tz10"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 10]]></Expression>
+                                <Expression name="f_tz11"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 11]]></Expression>
+                                <Expression name="f_tz12"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 12]]></Expression>
+                                <Expression name="f_tz13"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 13]]></Expression>
+                                <Expression name="f_tz14"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 14]]></Expression>
+                                <Expression name="f_tz15"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 15]]></Expression>
+                                <Expression name="f_tz16"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 16]]></Expression>
+                                <Expression name="f_tz17"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 17]]></Expression>
+                                <Expression name="f_tz18"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 18]]></Expression>
+                                <Expression name="f_tz19"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 19]]></Expression>
+                                <Expression name="f_tz20"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 20]]></Expression>
+                                <Expression name="f_tz21"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 21]]></Expression>
+                                <Expression name="f_tz22"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 22]]></Expression>
+                            </Expressions>
+                            <Compare expression="f_tz00"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_00" /></PartImage></Compare>
+                            <Compare expression="f_tz01"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_01" /></PartImage></Compare>
+                            <Compare expression="f_tz02"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_02" /></PartImage></Compare>
+                            <Compare expression="f_tz03"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_03" /></PartImage></Compare>
+                            <Compare expression="f_tz04"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_04" /></PartImage></Compare>
+                            <Compare expression="f_tz05"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_05" /></PartImage></Compare>
+                            <Compare expression="f_tz06"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_06" /></PartImage></Compare>
+                            <Compare expression="f_tz07"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_07" /></PartImage></Compare>
+                            <Compare expression="f_tz08"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_08" /></PartImage></Compare>
+                            <Compare expression="f_tz09"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_09" /></PartImage></Compare>
+                            <Compare expression="f_tz10"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_10" /></PartImage></Compare>
+                            <Compare expression="f_tz11"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_11" /></PartImage></Compare>
+                            <Compare expression="f_tz12"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_12" /></PartImage></Compare>
+                            <Compare expression="f_tz13"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_13" /></PartImage></Compare>
+                            <Compare expression="f_tz14"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_14" /></PartImage></Compare>
+                            <Compare expression="f_tz15"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_15" /></PartImage></Compare>
+                            <Compare expression="f_tz16"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_16" /></PartImage></Compare>
+                            <Compare expression="f_tz17"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_17" /></PartImage></Compare>
+                            <Compare expression="f_tz18"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_18" /></PartImage></Compare>
+                            <Compare expression="f_tz19"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_19" /></PartImage></Compare>
+                            <Compare expression="f_tz20"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_20" /></PartImage></Compare>
+                            <Compare expression="f_tz21"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_21" /></PartImage></Compare>
+                            <Compare expression="f_tz22"><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_22" /></PartImage></Compare>
+                            <Default><PartImage x="0" y="0" width="274" height="90" tintColor="[CONFIGURATION.theme.0]"><Image resource="wmap_23" /></PartImage></Default>
+                        </Condition>
+                    </Group>
                     <PartImage x="100" y="290" width="32" height="30" tintColor="[CONFIGURATION.theme.1]">
                         <Image resource="icon_hr" />
                     </PartImage>
@@ -138,29 +326,29 @@
             <!-- 即時晝夜明暗陰影層（244x80，自動跟隨手錶全球時區轉為 UTC 小時切換，每小時換 1 次零額外耗電且全 6 套主題通用） -->
             <Condition>
                 <Expressions>
-                    <Expression name="nh00"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 0]]></Expression>
-                    <Expression name="nh01"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 1]]></Expression>
-                    <Expression name="nh02"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 2]]></Expression>
-                    <Expression name="nh03"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 3]]></Expression>
-                    <Expression name="nh04"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 4]]></Expression>
-                    <Expression name="nh05"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 5]]></Expression>
-                    <Expression name="nh06"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 6]]></Expression>
-                    <Expression name="nh07"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 7]]></Expression>
-                    <Expression name="nh08"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 8]]></Expression>
-                    <Expression name="nh09"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 9]]></Expression>
-                    <Expression name="nh10"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 10]]></Expression>
-                    <Expression name="nh11"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 11]]></Expression>
-                    <Expression name="nh12"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 12]]></Expression>
-                    <Expression name="nh13"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 13]]></Expression>
-                    <Expression name="nh14"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 14]]></Expression>
-                    <Expression name="nh15"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 15]]></Expression>
-                    <Expression name="nh16"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 16]]></Expression>
-                    <Expression name="nh17"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 17]]></Expression>
-                    <Expression name="nh18"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 18]]></Expression>
-                    <Expression name="nh19"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 19]]></Expression>
-                    <Expression name="nh20"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 20]]></Expression>
-                    <Expression name="nh21"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 21]]></Expression>
-                    <Expression name="nh22"><![CDATA[floor((([HOUR_0_23] - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) == 22]]></Expression>
+                    <Expression name="nh00"><![CDATA[[HOUR_0_23] == 0]]></Expression>
+                    <Expression name="nh01"><![CDATA[[HOUR_0_23] == 1]]></Expression>
+                    <Expression name="nh02"><![CDATA[[HOUR_0_23] == 2]]></Expression>
+                    <Expression name="nh03"><![CDATA[[HOUR_0_23] == 3]]></Expression>
+                    <Expression name="nh04"><![CDATA[[HOUR_0_23] == 4]]></Expression>
+                    <Expression name="nh05"><![CDATA[[HOUR_0_23] == 5]]></Expression>
+                    <Expression name="nh06"><![CDATA[[HOUR_0_23] == 6]]></Expression>
+                    <Expression name="nh07"><![CDATA[[HOUR_0_23] == 7]]></Expression>
+                    <Expression name="nh08"><![CDATA[[HOUR_0_23] == 8]]></Expression>
+                    <Expression name="nh09"><![CDATA[[HOUR_0_23] == 9]]></Expression>
+                    <Expression name="nh10"><![CDATA[[HOUR_0_23] == 10]]></Expression>
+                    <Expression name="nh11"><![CDATA[[HOUR_0_23] == 11]]></Expression>
+                    <Expression name="nh12"><![CDATA[[HOUR_0_23] == 12]]></Expression>
+                    <Expression name="nh13"><![CDATA[[HOUR_0_23] == 13]]></Expression>
+                    <Expression name="nh14"><![CDATA[[HOUR_0_23] == 14]]></Expression>
+                    <Expression name="nh15"><![CDATA[[HOUR_0_23] == 15]]></Expression>
+                    <Expression name="nh16"><![CDATA[[HOUR_0_23] == 16]]></Expression>
+                    <Expression name="nh17"><![CDATA[[HOUR_0_23] == 17]]></Expression>
+                    <Expression name="nh18"><![CDATA[[HOUR_0_23] == 18]]></Expression>
+                    <Expression name="nh19"><![CDATA[[HOUR_0_23] == 19]]></Expression>
+                    <Expression name="nh20"><![CDATA[[HOUR_0_23] == 20]]></Expression>
+                    <Expression name="nh21"><![CDATA[[HOUR_0_23] == 21]]></Expression>
+                    <Expression name="nh22"><![CDATA[[HOUR_0_23] == 22]]></Expression>
                 </Expressions>
                 <Compare expression="nh00"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_00" /></PartImage></Compare>
                 <Compare expression="nh01"><PartImage x="88" y="24" width="274" height="90"><Image resource="night_01" /></PartImage></Compare>
@@ -190,22 +378,62 @@
 
             <!-- 隨太陽經度移動的暖金太陽點（自動跟隨全球時區對應 274x90 地圖；每 15 分鐘步進一次） -->
             <PartImage x="216" y="61" width="18" height="18" alpha="255">
-                <Transform target="x" value="86 + 260 * (1.0 - (((([HOUR_0_23] + (floor([MINUTE] / 15) * 0.25) - ([TIMEZONE_OFFSET_MINUTES] / 60.0)) + 48.0) % 24.0) / 24.0))" />
+                <Transform target="x" value="86 + 260 * (((24.0 - ([HOUR_0_23] + (floor([MINUTE] / 15) * 0.25))) % 24.0) / 24.0)" />
                 <Image resource="sun_dot" />
             </PartImage>
 
-            <!-- 所在地低亮度柔光冰銀定位點（精準對應 274x90 超大世界地圖座標） -->
-            <ListConfiguration id="loc_city">
-                <ListOption id="tw"><PartImage x="306" y="56" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="tyo"><PartImage x="319" y="50" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="sel"><PartImage x="310" y="48" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="sin"><PartImage x="293" y="70" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="syd"><PartImage x="328" y="91" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="lon"><PartImage x="217" y="40" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="nyc"><PartImage x="163" y="47" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="lax"><PartImage x="131" y="50" width="12" height="12"><Image resource="loc_pin" /></PartImage></ListOption>
-                <ListOption id="off" />
-            </ListConfiguration>
+            <!-- 全球 24 時區自動置中冰銀定位點（水平固定正中 x=219，垂直依當地主要城市緯度自動對位，0 耗電） -->
+            <Condition>
+                <Expressions>
+                    <Expression name="lp_tz00"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 0]]></Expression>
+                    <Expression name="lp_tz01"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 1]]></Expression>
+                    <Expression name="lp_tz02"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 2]]></Expression>
+                    <Expression name="lp_tz03"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 3]]></Expression>
+                    <Expression name="lp_tz04"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 4]]></Expression>
+                    <Expression name="lp_tz05"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 5]]></Expression>
+                    <Expression name="lp_tz06"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 6]]></Expression>
+                    <Expression name="lp_tz07"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 7]]></Expression>
+                    <Expression name="lp_tz08"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 8]]></Expression>
+                    <Expression name="lp_tz09"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 9]]></Expression>
+                    <Expression name="lp_tz10"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 10]]></Expression>
+                    <Expression name="lp_tz11"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 11]]></Expression>
+                    <Expression name="lp_tz12"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 12]]></Expression>
+                    <Expression name="lp_tz13"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 13]]></Expression>
+                    <Expression name="lp_tz14"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 14]]></Expression>
+                    <Expression name="lp_tz15"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 15]]></Expression>
+                    <Expression name="lp_tz16"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 16]]></Expression>
+                    <Expression name="lp_tz17"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 17]]></Expression>
+                    <Expression name="lp_tz18"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 18]]></Expression>
+                    <Expression name="lp_tz19"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 19]]></Expression>
+                    <Expression name="lp_tz20"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 20]]></Expression>
+                    <Expression name="lp_tz21"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 21]]></Expression>
+                    <Expression name="lp_tz22"><![CDATA[((round([TIMEZONE_OFFSET_MINUTES] / 60.0) + 24) % 24) == 22]]></Expression>
+                </Expressions>
+                <Compare expression="lp_tz00"><PartImage x="219" y="40" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz01"><PartImage x="219" y="42" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz02"><PartImage x="219" y="48" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz03"><PartImage x="219" y="46" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz04"><PartImage x="219" y="56" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz05"><PartImage x="219" y="54" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz06"><PartImage x="219" y="57" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz07"><PartImage x="219" y="63" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz08"><PartImage x="219" y="56" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz09"><PartImage x="219" y="50" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz10"><PartImage x="219" y="91" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz11"><PartImage x="219" y="84" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz12"><PartImage x="219" y="93" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz13"><PartImage x="219" y="79" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz14"><PartImage x="219" y="58" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz15"><PartImage x="219" y="34" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz16"><PartImage x="219" y="50" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz17"><PartImage x="219" y="47" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz18"><PartImage x="219" y="46" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz19"><PartImage x="219" y="47" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz20"><PartImage x="219" y="81" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz21"><PartImage x="219" y="85" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Compare expression="lp_tz22"><PartImage x="219" y="71" width="12" height="12"><Image resource="loc_pin" /></PartImage></Compare>
+                <Default><PartImage x="219" y="54" width="12" height="12"><Image resource="loc_pin" /></PartImage></Default>
+            </Condition>
 
             <!-- 繁體中文星期 ＋ 可選即時秒數（放大至 17px，預設關閉秒數讓繁中星期置中） -->
             <BooleanConfiguration id="show_seconds">
