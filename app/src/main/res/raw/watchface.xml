@@ -509,27 +509,30 @@
             <Complication type="SHORT_TEXT">
                 <Group name="s1_short_text" x="0" y="0" width="104" height="62" alpha="255">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <!-- 彩色即時天氣圖示（依 Wear OS 原生 WEATHER.CONDITION + IS_DAY 顯示 9 款 Google 風格彩色圖示；離線時退回資訊一覽單色圖） -->
                     <Condition>
                         <Expressions>
-                            <Expression name="s1_ic_cold"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
-                            <Expression name="s1_ic_hot"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
+                            <Expression name="s1_wx_sun"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="s1_wx_moon"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8)]]></Expression>
+                            <Expression name="s1_wx_pd"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="s1_wx_pn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 14)]]></Expression>
+                            <Expression name="s1_wx_st"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 9)]]></Expression>
+                            <Expression name="s1_wx_rn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12)]]></Expression>
+                            <Expression name="s1_wx_sn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11)]]></Expression>
+                            <Expression name="s1_wx_fg"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13)]]></Expression>
+                            <Expression name="s1_wx_cl"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 15)]]></Expression>
                             <Expression name="s1_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                         </Expressions>
-                        <Compare expression="s1_ic_cold">
-                            <PartImage x="8" y="6" width="22" height="22" tintColor="#58B8E8">
-                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                            </PartImage>
-                        </Compare>
-                        <Compare expression="s1_ic_hot">
-                            <PartImage x="8" y="6" width="22" height="22" tintColor="#E29578">
-                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                            </PartImage>
-                        </Compare>
-                        <Compare expression="s1_icon">
-                            <PartImage x="8" y="6" width="22" height="22" tintColor="#CBD5E1">
-                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                            </PartImage>
-                        </Compare>
+                        <Compare expression="s1_wx_sun"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_sun" /></PartImage></Compare>
+                        <Compare expression="s1_wx_moon"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_moon" /></PartImage></Compare>
+                        <Compare expression="s1_wx_pd"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_partly_day" /></PartImage></Compare>
+                        <Compare expression="s1_wx_pn"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_partly_night" /></PartImage></Compare>
+                        <Compare expression="s1_wx_st"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_storm" /></PartImage></Compare>
+                        <Compare expression="s1_wx_rn"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_rain" /></PartImage></Compare>
+                        <Compare expression="s1_wx_sn"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_snow" /></PartImage></Compare>
+                        <Compare expression="s1_wx_fg"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_fog" /></PartImage></Compare>
+                        <Compare expression="s1_wx_cl"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_cloudy" /></PartImage></Compare>
+                        <Compare expression="s1_icon"><PartImage x="8" y="6" width="22" height="22" tintColor="#CBD5E1"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" /></PartImage></Compare>
                     </Condition>
                     <!-- 上行大字（有 TITLE 時放 TITLE 避免白天高低溫顛倒；無 TITLE 時放 TEXT） -->
                     <Condition>
@@ -630,25 +633,27 @@
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Condition>
                         <Expressions>
-                            <Expression name="s1r_ic_cold"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] < 20)]]></Expression>
-                            <Expression name="s1r_ic_hot"><![CDATA[([COMPLICATION.MONOCHROMATIC_IMAGE] != null) && [WEATHER.IS_AVAILABLE] && ([WEATHER.TEMPERATURE] > 32)]]></Expression>
+                            <Expression name="s1r_wx_sun"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="s1r_wx_moon"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8)]]></Expression>
+                            <Expression name="s1r_wx_pd"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]]]></Expression>
+                            <Expression name="s1r_wx_pn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 14)]]></Expression>
+                            <Expression name="s1r_wx_st"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 9)]]></Expression>
+                            <Expression name="s1r_wx_rn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 12)]]></Expression>
+                            <Expression name="s1r_wx_sn"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 11)]]></Expression>
+                            <Expression name="s1r_wx_fg"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13)]]></Expression>
+                            <Expression name="s1r_wx_cl"><![CDATA[[WEATHER.IS_AVAILABLE] && ([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 15)]]></Expression>
                             <Expression name="s1r_icon"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
                         </Expressions>
-                        <Compare expression="s1r_ic_cold">
-                            <PartImage x="8" y="6" width="22" height="22" tintColor="#58B8E8">
-                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                            </PartImage>
-                        </Compare>
-                        <Compare expression="s1r_ic_hot">
-                            <PartImage x="8" y="6" width="22" height="22" tintColor="#E29578">
-                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                            </PartImage>
-                        </Compare>
-                        <Compare expression="s1r_icon">
-                            <PartImage x="8" y="6" width="22" height="22" tintColor="#CBD5E1">
-                                <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-                            </PartImage>
-                        </Compare>
+                        <Compare expression="s1r_wx_sun"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_sun" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_moon"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_moon" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_pd"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_partly_day" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_pn"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_partly_night" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_st"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_storm" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_rn"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_rain" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_sn"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_snow" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_fg"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_fog" /></PartImage></Compare>
+                        <Compare expression="s1r_wx_cl"><PartImage x="8" y="6" width="22" height="22"><Image resource="wx_cloudy" /></PartImage></Compare>
+                        <Compare expression="s1r_icon"><PartImage x="8" y="6" width="22" height="22" tintColor="#CBD5E1"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" /></PartImage></Compare>
                     </Condition>
                     <Condition>
                         <Expressions>
