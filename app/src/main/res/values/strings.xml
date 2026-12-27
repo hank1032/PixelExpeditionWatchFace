@@ -3,7 +3,7 @@
     <string name="watch_face_name">遠征 Pixel</string>
 
     <!-- 8 個資料槽位名稱（槽位 2 為固定系統未讀通知，不佔自訂列表） -->
-    <string name="slot_weather_main">左上天氣</string>
+    <string name="slot_bottom_long">底部航班與行程</string>
     <string name="slot_notif">左上未讀通知</string>
     <string name="slot_sunrise">右上日出日落</string>
     <string name="slot_right_sub">右上副資訊</string>
