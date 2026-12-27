@@ -809,10 +809,16 @@
                             <Expression name="s1l_has_txt"><![CDATA[([COMPLICATION.TEXT] != null) && ([COMPLICATION.TEXT] != "")]]></Expression>
                         </Expressions>
                         <Compare expression="s1l_has_txt">
-                            <!-- 純黑底遮住下方原電量條（無膠囊底色、無邊框，純粹浮現文字與圖示） -->
+                            <!-- 純黑底遮住下方原電量條 ＋ 方案 3 上下極細分隔線（無底色） -->
                             <PartDraw x="0" y="0" width="258" height="48">
                                 <Rectangle x="0" y="0" width="258" height="48">
                                     <Fill color="#000000" />
+                                </Rectangle>
+                                <Rectangle x="18" y="1" width="222" height="1">
+                                    <Fill color="#304052" />
+                                </Rectangle>
+                                <Rectangle x="30" y="26" width="198" height="1">
+                                    <Fill color="#304052" />
                                 </Rectangle>
                             </PartDraw>
                             <Condition>
@@ -822,10 +828,10 @@
                                     <Expression name="s1l_t"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "")]]></Expression>
                                 </Expressions>
                                 <Compare expression="s1l_ic_t">
-                                    <PartImage x="6" y="5" width="16" height="16" tintColor="#7AB0D4">
+                                    <PartImage x="14" y="6" width="16" height="16" tintColor="#7AB0D4">
                                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                                     </PartImage>
-                                    <PartText x="26" y="2" width="226" height="24">
+                                    <PartText x="34" y="3" width="206" height="22">
                                         <Text align="START" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s · %s]]>
@@ -837,10 +843,10 @@
                                     </PartText>
                                 </Compare>
                                 <Compare expression="s1l_ic">
-                                    <PartImage x="6" y="5" width="16" height="16" tintColor="#7AB0D4">
+                                    <PartImage x="14" y="6" width="16" height="16" tintColor="#7AB0D4">
                                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                                     </PartImage>
-                                    <PartText x="26" y="2" width="226" height="24">
+                                    <PartText x="34" y="3" width="206" height="22">
                                         <Text align="START" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -849,7 +855,7 @@
                                     </PartText>
                                 </Compare>
                                 <Compare expression="s1l_t">
-                                    <PartText x="4" y="2" width="250" height="24">
+                                    <PartText x="12" y="3" width="234" height="22">
                                         <Text align="CENTER" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s · %s]]>
@@ -861,7 +867,7 @@
                                     </PartText>
                                 </Compare>
                                 <Default>
-                                    <PartText x="4" y="2" width="250" height="24">
+                                    <PartText x="12" y="3" width="234" height="22">
                                         <Text align="CENTER" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -870,7 +876,7 @@
                                     </PartText>
                                 </Default>
                             </Condition>
-                            <PartText x="94" y="27" width="70" height="18">
+                            <PartText x="94" y="29" width="70" height="18">
                                 <Text align="CENTER">
                                     <Font family="quantico_reg" size="13" color="#7A8FA6">
                                         <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
@@ -893,6 +899,12 @@
                                 <Rectangle x="0" y="0" width="258" height="48">
                                     <Fill color="#000000" />
                                 </Rectangle>
+                                <Rectangle x="18" y="1" width="222" height="1">
+                                    <Fill color="#304052" />
+                                </Rectangle>
+                                <Rectangle x="30" y="26" width="198" height="1">
+                                    <Fill color="#304052" />
+                                </Rectangle>
                             </PartDraw>
                             <Condition>
                                 <Expressions>
@@ -901,10 +913,10 @@
                                     <Expression name="s1s_t"><![CDATA[([COMPLICATION.TITLE] != null) && ([COMPLICATION.TITLE] != "")]]></Expression>
                                 </Expressions>
                                 <Compare expression="s1s_ic_t">
-                                    <PartImage x="24" y="5" width="16" height="16" tintColor="#7AB0D4">
+                                    <PartImage x="24" y="6" width="16" height="16" tintColor="#7AB0D4">
                                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                                     </PartImage>
-                                    <PartText x="44" y="2" width="190" height="24">
+                                    <PartText x="44" y="3" width="190" height="22">
                                         <Text align="START" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s · %s]]>
@@ -916,10 +928,10 @@
                                     </PartText>
                                 </Compare>
                                 <Compare expression="s1s_ic">
-                                    <PartImage x="24" y="5" width="16" height="16" tintColor="#7AB0D4">
+                                    <PartImage x="24" y="6" width="16" height="16" tintColor="#7AB0D4">
                                         <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                                     </PartImage>
-                                    <PartText x="44" y="2" width="190" height="24">
+                                    <PartText x="44" y="3" width="190" height="22">
                                         <Text align="START" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -928,7 +940,7 @@
                                     </PartText>
                                 </Compare>
                                 <Compare expression="s1s_t">
-                                    <PartText x="4" y="2" width="250" height="24">
+                                    <PartText x="12" y="3" width="234" height="22">
                                         <Text align="CENTER" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s · %s]]>
@@ -940,7 +952,7 @@
                                     </PartText>
                                 </Compare>
                                 <Default>
-                                    <PartText x="4" y="2" width="250" height="24">
+                                    <PartText x="12" y="3" width="234" height="22">
                                         <Text align="CENTER" ellipsis="TRUE">
                                             <Font family="SYNC_TO_DEVICE" size="14" weight="MEDIUM" color="#DCE5F0">
                                                 <Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -949,7 +961,7 @@
                                     </PartText>
                                 </Default>
                             </Condition>
-                            <PartText x="94" y="27" width="70" height="18">
+                            <PartText x="94" y="29" width="70" height="18">
                                 <Text align="CENTER">
                                     <Font family="quantico_reg" size="13" color="#7A8FA6">
                                         <Template><![CDATA[%s%%]]><Parameter expression="[BATTERY_PERCENT]" /></Template>
